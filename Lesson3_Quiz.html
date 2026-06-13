@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 Quiz · 第三课测验 — English Grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ====== RESET & BASE ====== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050811;--card:rgba(17,24,39,.7);--card-border:rgba(255,255,255,.08);
+  --primary:#3b82f6;--secondary:#8b5cf6;--success:#10b981;--warning:#f59e0b;--pink:#ec4899;--danger:#ef4444;
+  --text:#e2e8f0;--text-dim:#94a3b8;--text-bright:#f8fafc;
+  --radius:24px;--radius-sm:14px;--blur:20px;
+  --font-body:'Inter',system-ui,sans-serif;--font-heading:'Montserrat',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);color:var(--text);background:var(--bg);
+  min-height:100vh;overflow-x:hidden;line-height:1.6;
+}
+/* ====== ANIMATED BACKGROUND ====== */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 600px 400px at 15% 20%, rgba(59,130,246,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 85% 80%, rgba(139,92,246,.10) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 50%, rgba(236,72,153,.06) 0%, transparent 70%),
+    var(--bg);
+}
+.floating-orb{
+  position:fixed;border-radius:50%;filter:blur(80px);opacity:.18;pointer-events:none;z-index:-1;
+  animation:orbFloat 20s ease-in-out infinite alternate;
+}
+.orb-1{width:400px;height:400px;background:var(--primary);top:-100px;left:-100px;animation-duration:25s}
+.orb-2{width:350px;height:350px;background:var(--secondary);bottom:-80px;right:-80px;animation-duration:30s;animation-delay:-5s}
+.orb-3{width:250px;height:250px;background:var(--pink);top:40%;left:60%;animation-duration:22s;animation-delay:-10s}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-40px) scale(1.1)}
+  66%{transform:translate(-20px,30px) scale(.95)}
+  100%{transform:translate(10px,-20px) scale(1.05)}
+}
+/* ====== LAYOUT ====== */
+.container{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+/* ====== GLASS CARD ====== */
+.glass{
+  background:var(--card);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:32px;margin-bottom:24px;
+  transition:transform .3s,box-shadow .3s;
+}
+.glass:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(59,130,246,.08)}
+.glass-sm{border-radius:var(--radius-sm);padding:20px 24px}
+/* ====== TYPOGRAPHY ====== */
+h1,h2,h3{font-family:var(--font-heading);color:var(--text-bright);letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
+h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;margin-bottom:16px}
+h3{font-size:1.1rem;font-weight:600;margin-bottom:10px}
+.subtitle{color:var(--text-dim);font-size:.95rem;margin-top:6px}
+.cn{color:var(--text-dim);font-size:.88rem;display:block;margin-top:4px}
+.section-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;font-family:var(--font-heading);font-weight:700;font-size:.82rem;
+  padding:6px 16px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em;
+}
+/* ====== PROGRESS BAR ====== */
+.progress-wrap{
+  position:sticky;top:0;z-index:100;padding:14px 0 10px;
+  background:rgba(5,8,17,.85);backdrop-filter:blur(12px);
+}
+.progress-bar-outer{
+  width:100%;height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;
+}
+.progress-bar-inner{
+  height:100%;width:0%;border-radius:100px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary),var(--pink));
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.82rem;color:var(--text-dim)}
+.timer{display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.timer svg{width:14px;height:14px}
+/* ====== FORM ELEMENTS ====== */
+.input-field{
+  width:100%;padding:14px 18px;font-size:1rem;font-family:var(--font-body);color:var(--text-bright);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);
+  outline:none;transition:border-color .3s,box-shadow .3s;
+}
+.input-field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.input-field::placeholder{color:var(--text-dim)}
+textarea.input-field{resize:vertical;min-height:60px}
+/* ====== RADIO / OPTION CARDS ====== */
+.options-grid{display:grid;gap:10px;margin-top:12px}
+.option-card{
+  position:relative;cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  transition:all .25s;
+}
+.option-card:hover{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.2)}
+.option-card input[type="radio"]{display:none}
+.option-card .radio-dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s;
+}
+.option-card .radio-dot::after{
+  content:'';width:10px;height:10px;border-radius:50%;background:var(--primary);
+  transform:scale(0);transition:transform .25s cubic-bezier(.4,0,.2,1);
+}
+.option-card input[type="radio"]:checked ~ .radio-dot{border-color:var(--primary)}
+.option-card input[type="radio"]:checked ~ .radio-dot::after{transform:scale(1)}
+.option-card input[type="radio"]:checked ~ .option-text{color:var(--text-bright)}
+.option-text{font-size:.95rem;color:var(--text-dim);transition:color .25s}
+/* Result states */
+.option-card.correct-answer{border-color:var(--success);background:rgba(16,185,129,.08)}
+.option-card.wrong-answer{border-color:var(--danger);background:rgba(239,68,68,.08)}
+.option-card.correct-answer .radio-dot{border-color:var(--success)}
+.option-card.correct-answer .radio-dot::after{background:var(--success);transform:scale(1)}
+.input-correct{border-color:var(--success)!important;box-shadow:0 0 0 3px rgba(16,185,129,.15)!important}
+.input-wrong{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(239,68,68,.15)!important}
+/* ====== BUTTONS ====== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 32px;font-family:var(--font-heading);font-weight:700;font-size:.95rem;
+  border:none;border-radius:var(--radius-sm);cursor:pointer;
+  transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;opacity:0;
+  background:linear-gradient(rgba(255,255,255,.1),transparent);
+  transition:opacity .3s;
+}
+.btn:hover::after{opacity:1}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);
+}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(59,130,246,.4);transform:translateY(-1px)}
+.btn-success{
+  background:linear-gradient(135deg,var(--success),#059669);color:#fff;
+  box-shadow:0 4px 20px rgba(16,185,129,.3);
+}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid rgba(255,255,255,.12);
+}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{padding:10px 20px;font-size:.85rem;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+/* ====== QUESTION CARD ====== */
+.question-card{margin-bottom:20px}
+.q-number{
+  font-family:var(--font-heading);font-weight:800;font-size:.78rem;
+  color:var(--primary);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;
+}
+.q-text{font-size:1.05rem;color:var(--text-bright);line-height:1.7;margin-bottom:4px}
+.q-sentence{
+  font-size:1.1rem;color:var(--warning);font-style:italic;
+  padding:12px 18px;background:rgba(245,158,11,.05);border-left:3px solid var(--warning);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:10px 0;
+}
+.q-hint{font-size:.82rem;color:var(--text-dim);margin-top:6px}
+/* ====== RESULTS ====== */
+.score-ring{
+  width:180px;height:180px;margin:0 auto 24px;position:relative;
+}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.score-ring .bg{stroke:rgba(255,255,255,.06)}
+.score-ring .fg{stroke:url(#scoreGrad);stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)}
+.score-value{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.score-value .big{font-family:var(--font-heading);font-size:2.8rem;font-weight:800;color:var(--text-bright)}
+.score-value .label{font-size:.85rem;color:var(--text-dim)}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}
+.result-stat{text-align:center;padding:16px;border-radius:var(--radius-sm);background:rgba(255,255,255,.03)}
+.result-stat .num{font-family:var(--font-heading);font-size:1.6rem;font-weight:800}
+.result-stat .lbl{font-size:.78rem;color:var(--text-dim);margin-top:2px}
+.stat-correct .num{color:var(--success)}
+.stat-wrong .num{color:var(--danger)}
+.stat-time .num{color:var(--warning)}
+.stat-pct .num{color:var(--primary)}
+/* answer review */
+.review-item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.review-item:last-child{border-bottom:none}
+.review-q{font-size:.92rem;color:var(--text-dim)}
+.review-status{font-size:.82rem;font-weight:600;margin-top:4px}
+.review-status.correct{color:var(--success)}
+.review-status.wrong{color:var(--danger)}
+.review-answers{font-size:.85rem;margin-top:4px;color:var(--text-dim)}
+.review-answers span{color:var(--text-bright)}
+/* ====== SETTINGS PANEL ====== */
+.settings-toggle{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--card);backdrop-filter:blur(var(--blur));
+  border:1px solid var(--card-border);color:var(--text-dim);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+}
+.settings-toggle:hover{color:var(--primary);border-color:var(--primary);transform:rotate(60deg)}
+.settings-toggle svg{width:22px;height:22px}
+.settings-overlay{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;
+}
+.settings-overlay.open{display:flex;opacity:1}
+.settings-panel{
+  width:90%;max-width:480px;max-height:85vh;overflow-y:auto;
+  background:rgba(17,24,39,.95);backdrop-filter:blur(30px);
+  border:1px solid var(--card-border);border-radius:var(--radius);padding:32px;
+  transform:scale(.95);transition:transform .3s;
+}
+.settings-overlay.open .settings-panel{transform:scale(1)}
+.settings-panel h2{margin-bottom:20px}
+.setting-group{margin-bottom:18px}
+.setting-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text-dim);margin-bottom:6px}
+/* ====== TEACHER PANEL ====== */
+.teacher-overlay{
+  position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto;
+}
+.teacher-overlay.open{display:flex}
+.teacher-panel{
+  width:100%;max-width:900px;
+  background:rgba(17,24,39,.97);backdrop-filter:blur(30px);
+  border:1px solid var(--card-border);border-radius:var(--radius);padding:32px;
+}
+.teacher-panel h2{display:flex;align-items:center;gap:10px}
+.teacher-close{
+  margin-left:auto;background:none;border:none;color:var(--text-dim);cursor:pointer;
+  font-size:1.5rem;line-height:1;transition:color .2s;
+}
+.teacher-close:hover{color:var(--danger)}
+.issue-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius-sm);padding:18px;margin-bottom:14px;
+  transition:border-color .3s;
+}
+.issue-card:hover{border-color:rgba(59,130,246,.2)}
+.issue-title{font-weight:600;color:var(--text-bright);font-size:.95rem}
+.issue-meta{font-size:.78rem;color:var(--text-dim);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
+.issue-label{
+  display:inline-block;padding:2px 10px;border-radius:100px;font-size:.72rem;font-weight:600;
+  background:rgba(59,130,246,.15);color:var(--primary);
+}
+.issue-body-preview{font-size:.85rem;color:var(--text-dim);margin-top:10px;max-height:200px;overflow-y:auto;white-space:pre-wrap}
+.issue-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+/* ====== SCREEN VISIBILITY ====== */
+.screen{display:none;animation:fadeUp .5s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+/* ====== TOAST ====== */
+.toast-container{position:fixed;top:20px;right:20px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.toast{
+  padding:14px 22px;border-radius:var(--radius-sm);font-size:.9rem;font-weight:500;
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);
+  animation:toastIn .4s ease;min-width:280px;display:flex;align-items:center;gap:10px;
+}
+.toast-success{background:rgba(16,185,129,.15);color:var(--success);border-color:rgba(16,185,129,.2)}
+.toast-error{background:rgba(239,68,68,.15);color:var(--danger);border-color:rgba(239,68,68,.2)}
+.toast-info{background:rgba(59,130,246,.15);color:var(--primary);border-color:rgba(59,130,246,.2)}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+/* ====== SCROLLBAR ====== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:100px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+/* ====== RESPONSIVE ====== */
+@media(max-width:600px){
+  .glass{padding:22px 18px}
+  .container{padding:14px 10px 40px}
+  h1{font-size:1.4rem}
+  .score-ring{width:140px;height:140px}
+  .score-value .big{font-size:2.2rem}
+  .result-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* ====== MISC ====== */
+.fade-in{animation:fadeUp .5s ease}
+.text-center{text-align:center}
+.mt-12{margin-top:12px}.mt-20{margin-top:20px}.mt-8{margin-top:8px}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.gap-12{gap:12px}
+.hidden{display:none!important}
+.divider{height:1px;background:rgba(255,255,255,.06);margin:24px 0}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.emoji{font-size:1.2em;margin-right:4px}
+.tag{display:inline-block;padding:3px 10px;border-radius:8px;font-size:.75rem;font-weight:600}
+.tag-blue{background:rgba(59,130,246,.12);color:var(--primary)}
+.tag-purple{background:rgba(139,92,246,.12);color:var(--secondary)}
+.tag-green{background:rgba(16,185,129,.12);color:var(--success)}
+.tag-yellow{background:rgba(245,158,11,.12);color:var(--warning)}
+
+/* Loading spinner */
+.spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Welcome screen illustration */
+.welcome-hero{text-align:center;padding:20px 0 10px}
+.welcome-hero .icon-wrap{
+  width:100px;height:100px;margin:0 auto 20px;border-radius:30px;
+  background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.15));
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+  border:1px solid rgba(255,255,255,.06);
+}
+.welcome-info{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:20px 0;
+}
+.welcome-info-item{
+  text-align:center;padding:14px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+}
+.welcome-info-item .wi-num{font-family:var(--font-heading);font-size:1.4rem;font-weight:800;color:var(--primary)}
+.welcome-info-item .wi-label{font-size:.78rem;color:var(--text-dim);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- Floating Orbs -->
+<div class="floating-orb orb-1"></div>
+<div class="floating-orb orb-2"></div>
+<div class="floating-orb orb-3"></div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Settings Toggle -->
+<button class="settings-toggle" onclick="toggleSettings()" title="Settings 设置">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </svg>
+</button>
+
+<!-- Settings Overlay -->
+<div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this)toggleSettings()">
+  <div class="settings-panel">
+    <h2>⚙️ GitHub Settings · GitHub 设置</h2>
+    <p class="subtitle" style="margin-bottom:20px">Configure GitHub to save quiz results as Issues.<span class="cn">配置 GitHub 以将测验结果保存为 Issue。</span></p>
+    <div class="setting-group">
+      <label>Repository Owner 仓库所有者</label>
+      <input class="input-field" id="ghOwner" placeholder="e.g. your-username" autocomplete="off">
+    </div>
+    <div class="setting-group">
+      <label>Repository Name 仓库名称</label>
+      <input class="input-field" id="ghRepo" placeholder="e.g. english-quizzes" autocomplete="off">
+    </div>
+    <div class="setting-group">
+      <label>Personal Access Token 个人访问令牌</label>
+      <input class="input-field" id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+      <p class="q-hint" style="margin-top:6px">Token needs <code>repo</code> scope. 令牌需要 <code>repo</code> 权限。</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:24px">
+      <button class="btn btn-primary btn-sm" onclick="saveGitHubSettings()">💾 Save 保存</button>
+      <button class="btn btn-outline btn-sm" onclick="testGitHubConnection()">🔗 Test 测试</button>
+      <button class="btn btn-outline btn-sm" onclick="toggleSettings()">✕ Close 关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Teacher Panel Overlay -->
+<div class="teacher-overlay" id="teacherOverlay">
+  <div class="teacher-panel">
+    <h2>
+      🎓 Teacher Panel · 教师面板
+      <button class="teacher-close" onclick="closeTeacherPanel()">✕</button>
+    </h2>
+    <p class="subtitle mb-16">View and grade submitted quiz results. 查看和批改已提交的测验结果。</p>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="fetchSubmissions()">🔄 Refresh 刷新</button>
+      <span class="tag tag-blue" id="issueCount">0 submissions</span>
+    </div>
+    <div id="teacherIssueList">
+      <p style="color:var(--text-dim);text-align:center;padding:40px 0">Click Refresh to load submissions.<span class="cn">点击刷新以加载提交内容。</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== WELCOME SCREEN ==================== -->
+  <div class="screen active" id="screenWelcome">
+    <div class="glass">
+      <div class="welcome-hero">
+        <div class="icon-wrap">📝</div>
+        <h1>Lesson 3 Quiz<span class="cn">第三课 · 语法测验</span></h1>
+        <p class="subtitle" style="margin-top:10px">English Grammar: Sentence Patterns, Tenses & Signal Words</p>
+        <p class="cn">英语语法：句型结构、动词时态与时间标志词</p>
+      </div>
+
+      <div class="welcome-info">
+        <div class="welcome-info-item">
+          <div class="wi-num">20</div>
+          <div class="wi-label">Questions 题目</div>
+        </div>
+        <div class="welcome-info-item">
+          <div class="wi-num">4</div>
+          <div class="wi-label">Sections 板块</div>
+        </div>
+        <div class="welcome-info-item">
+          <div class="wi-num">∞</div>
+          <div class="wi-label">Time 不限时</div>
+        </div>
+        <div class="welcome-info-item">
+          <div class="wi-num">100</div>
+          <div class="wi-label">Points 总分</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="max-width:380px;margin:0 auto">
+        <label style="font-size:.85rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:8px">
+          Your Name 你的名字 *
+        </label>
+        <input class="input-field" id="studentName" placeholder="陈欣然" value="陈欣然">
+        <button class="btn btn-primary btn-block mt-20" id="btnStart" onclick="startQuiz()">
+          🚀 Start Quiz · 开始测验
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUIZ SCREEN ==================== -->
+  <div class="screen" id="screenQuiz">
+    <!-- Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progressText">Question 1 / 20</span>
+        <div class="timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timerDisplay">00:00</span>
+        </div>
+      </div>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+    </div>
+
+    <!-- Quiz Content Container -->
+    <div id="quizContent"></div>
+
+    <!-- Navigation -->
+    <div style="display:flex;gap:12px;justify-content:space-between;margin-top:8px">
+      <button class="btn btn-outline" id="btnPrev" onclick="prevQuestion()" disabled>← Previous 上一题</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Next 下一题 →</button>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS SCREEN ==================== -->
+  <div class="screen" id="screenResults">
+    <div class="glass text-center">
+      <h2 style="margin-bottom:4px">🎉 Quiz Complete! · 测验完成！</h2>
+      <p class="subtitle mb-16" id="resultStudentName"></p>
+
+      <div class="score-ring">
+        <svg viewBox="0 0 180 180">
+          <defs><linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--primary)"/>
+            <stop offset="50%" stop-color="var(--secondary)"/>
+            <stop offset="100%" stop-color="var(--pink)"/>
+          </linearGradient></defs>
+          <circle class="bg" cx="90" cy="90" r="80"/>
+          <circle class="fg" id="scoreRing" cx="90" cy="90" r="80"/>
+        </svg>
+        <div class="score-value">
+          <div class="big" id="scoreNumber">0</div>
+          <div class="label">/ 20</div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-stat stat-correct"><div class="num" id="statCorrect">0</div><div class="lbl">Correct 正确</div></div>
+        <div class="result-stat stat-wrong"><div class="num" id="statWrong">0</div><div class="lbl">Wrong 错误</div></div>
+        <div class="result-stat stat-time"><div class="num" id="statTime">0:00</div><div class="lbl">Time 用时</div></div>
+        <div class="result-stat stat-pct"><div class="num" id="statPct">0%</div><div class="lbl">Score 得分率</div></div>
+      </div>
+    </div>
+
+    <!-- Section Breakdown -->
+    <div class="glass" id="sectionBreakdown"></div>
+
+    <!-- Detailed Review -->
+    <div class="glass">
+      <h3>📋 Detailed Review · 详细回顾</h3>
+      <div id="reviewList"></div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+      <button class="btn btn-success" id="btnSubmitGH" onclick="submitToGitHub()">
+        📤 Submit to GitHub · 提交到 GitHub
+      </button>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Retake Quiz · 重新测验</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+//  DATA: 20 Questions
+// ============================================================
+const QUESTIONS = [
+  // ───── SECTION A: Identify the Sentence Pattern (5 questions) ─────
+  {
+    section: 'A',
+    sectionTitle: 'Identify the Sentence Pattern · 判断句型结构',
+    sectionDesc: 'Read the sentence and choose the correct sentence pattern. 阅读句子，选择正确的句型。',
+    type: 'radio',
+    instruction: 'What is the sentence pattern? 这是什么句型？',
+    sentence: 'The sun rises in the east.',
+    options: ['SV (主语+谓语)', 'SVO (主语+谓语+宾语)', 'SVC (主语+谓语+补语)', 'SVOO (主语+谓语+间宾+直宾)', 'SVOC (主语+谓语+宾语+宾补)'],
+    answer: 0,
+    explanation: '"The sun" is the subject, "rises" is the intransitive verb, "in the east" is an adverbial — this is SV. "太阳"是主语，"升起"是不及物动词，"在东方"是状语——句型为 SV。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'What is the sentence pattern? 这是什么句型？',
+    sentence: 'She gave me a beautiful gift.',
+    options: ['SV (主语+谓语)', 'SVO (主语+谓语+宾语)', 'SVC (主语+谓语+补语)', 'SVOO (主语+谓语+间宾+直宾)', 'SVOC (主语+谓语+宾语+宾补)'],
+    answer: 3,
+    explanation: '"She" = S, "gave" = V, "me" = indirect object, "a beautiful gift" = direct object → SVOO. "她"=主，"给了"=谓，"我"=间宾，"一份漂亮的礼物"=直宾 → SVOO。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'What is the sentence pattern? 这是什么句型？',
+    sentence: 'The teacher made the class interesting.',
+    options: ['SV (主语+谓语)', 'SVO (主语+谓语+宾语)', 'SVC (主语+谓语+补语)', 'SVOO (主语+谓语+间宾+直宾)', 'SVOC (主语+谓语+宾语+宾补)'],
+    answer: 4,
+    explanation: '"The teacher" = S, "made" = V, "the class" = O, "interesting" = object complement → SVOC. "老师"=主，"使得"=谓，"课堂"=宾，"有趣"=宾补 → SVOC。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'What is the sentence pattern? 这是什么句型？',
+    sentence: 'This cake tastes delicious.',
+    options: ['SV (主语+谓语)', 'SVO (主语+谓语+宾语)', 'SVC (主语+谓语+补语)', 'SVOO (主语+谓语+间宾+直宾)', 'SVOC (主语+谓语+宾语+宾补)'],
+    answer: 2,
+    explanation: '"This cake" = S, "tastes" = linking verb (V), "delicious" = subject complement (C) → SVC. "这块蛋糕"=主，"尝起来"=系动词，"美味的"=表语 → SVC。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'What is the sentence pattern? 这是什么句型？',
+    sentence: 'I love designing user interfaces.',
+    options: ['SV (主语+谓语)', 'SVO (主语+谓语+宾语)', 'SVC (主语+谓语+补语)', 'SVOO (主语+谓语+间宾+直宾)', 'SVOC (主语+谓语+宾语+宾补)'],
+    answer: 1,
+    explanation: '"I" = S, "love" = V, "designing user interfaces" = O → SVO. "我"=主，"喜欢"=谓，"设计用户界面"=宾 → SVO。'
+  },
+
+  // ───── SECTION B: Choose the Correct Tense (5 questions) ─────
+  {
+    section: 'B',
+    sectionTitle: 'Choose the Correct Tense · 选择正确的时态',
+    sectionDesc: 'Pick the correct verb form to complete each sentence. 选择正确的动词形式完成句子。',
+    type: 'radio',
+    instruction: 'Choose the correct answer. 选择正确答案。',
+    sentence: 'She ______ (study) English every morning.',
+    options: ['studies', 'is studying', 'studied', 'has studied'],
+    answer: 0,
+    explanation: '"every morning" signals a habitual action → Simple Present → "studies". "每天早上"表示习惯性动作 → 一般现在时 → "studies"。'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'Choose the correct answer. 选择正确答案。',
+    sentence: 'Look! The children ______ (play) in the park right now.',
+    options: ['play', 'are playing', 'played', 'will play'],
+    answer: 1,
+    explanation: '"Look!" and "right now" signal an action happening at this moment → Present Progressive → "are playing". "看！"和"此刻"表示正在发生 → 现在进行时 → "are playing"。'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'Choose the correct answer. 选择正确答案。',
+    sentence: 'They ______ (visit) Beijing last summer.',
+    options: ['visit', 'are visiting', 'visited', 'have visited'],
+    answer: 2,
+    explanation: '"last summer" signals a completed past action → Simple Past → "visited". "去年夏天"表示已完成的过去动作 → 一般过去时 → "visited"。'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'Choose the correct answer. 选择正确答案。',
+    sentence: 'By the time we arrived, the movie ______ (already / start).',
+    options: ['already starts', 'has already started', 'had already started', 'was already starting'],
+    answer: 2,
+    explanation: '"By the time we arrived" sets up a past-before-past situation → Past Perfect → "had already started". "在我们到达之前"表示过去的过去 → 过去完成时。'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'Choose the correct answer. 选择正确答案。',
+    sentence: 'This time next week, I ______ (fly) to Shanghai for a design conference.',
+    options: ['fly', 'will fly', 'will be flying', 'am flying'],
+    answer: 2,
+    explanation: '"This time next week" signals an action in progress at a specific future moment → Future Progressive → "will be flying". "下周这个时候"表示将来某一时刻正在进行 → 将来进行时。'
+  },
+
+  // ───── SECTION C: Fill in the Signal Word (5 questions) ─────
+  {
+    section: 'C',
+    sectionTitle: 'Fill in the Signal Word · 填写时间标志词',
+    sectionDesc: 'Write the correct signal word(s) that match each tense. 写出与每种时态对应的标志词。',
+    type: 'text',
+    instruction: 'Write ONE signal word or phrase for the Simple Present tense. 写出一个一般现在时的标志词（英文）。',
+    sentence: 'Simple Present Tense · 一般现在时',
+    answer: ['every day', 'always', 'usually', 'often', 'sometimes', 'never', 'every morning', 'every week', 'every month', 'every year', 'everyday', 'normally', 'frequently', 'generally', 'seldom', 'rarely', 'once a week', 'twice a week', 'every night'],
+    explanation: 'Signal words for Simple Present include: every day, always, usually, often, sometimes, never, etc. 一般现在时标志词包括：every day, always, usually, often, sometimes, never 等。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Write ONE signal word or phrase for the Simple Past tense. 写出一个一般过去时的标志词（英文）。',
+    sentence: 'Simple Past Tense · 一般过去时',
+    answer: ['yesterday', 'last week', 'last year', 'last month', 'last night', 'ago', 'in 2020', 'in 2019', 'last summer', 'last time', 'the other day', 'in the past', 'once', 'two days ago', 'three years ago', 'a week ago'],
+    explanation: 'Signal words for Simple Past include: yesterday, last week/month/year, ago, in 2020, etc. 一般过去时标志词包括：yesterday, last week/month/year, ago 等。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Write ONE signal word or phrase for the Present Perfect tense. 写出一个现在完成时的标志词（英文）。',
+    sentence: 'Present Perfect Tense · 现在完成时',
+    answer: ['already', 'yet', 'just', 'ever', 'never', 'since', 'for', 'so far', 'recently', 'lately', 'up to now', 'until now', 'before', 'still'],
+    explanation: 'Signal words for Present Perfect include: already, yet, just, ever, never, since, for, so far, recently, lately. 现在完成时标志词包括：already, yet, just, ever, never, since, for, so far 等。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Write ONE signal word or phrase for the Present Progressive tense. 写出一个现在进行时的标志词（英文）。',
+    sentence: 'Present Progressive Tense · 现在进行时',
+    answer: ['now', 'right now', 'at the moment', 'currently', 'look', 'listen', 'at present', 'still'],
+    explanation: 'Signal words for Present Progressive include: now, right now, at the moment, currently, look!, listen! 现在进行时标志词包括：now, right now, at the moment, currently, look!, listen! 等。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Write ONE signal word or phrase for the Simple Future tense. 写出一个一般将来时的标志词（英文）。',
+    sentence: 'Simple Future Tense · 一般将来时',
+    answer: ['tomorrow', 'next week', 'next year', 'next month', 'soon', 'in the future', 'later', 'next time', 'the day after tomorrow', 'tonight', 'next summer', 'in 2027'],
+    explanation: 'Signal words for Simple Future include: tomorrow, next week/month/year, soon, in the future, later. 一般将来时标志词包括：tomorrow, next week/month/year, soon, in the future, later 等。'
+  },
+
+  // ───── SECTION D: Translate & Apply (5 questions) ─────
+  {
+    section: 'D',
+    sectionTitle: 'Translate & Apply · 翻译应用',
+    sectionDesc: 'Translate the Chinese sentence into English using the correct tense. 将中文句子翻译成英文，注意使用正确的时态。',
+    type: 'text',
+    instruction: 'Translate into English (Simple Present). 翻译成英文（一般现在时）。',
+    sentence: '她每天设计用户界面。',
+    answer: ['she designs user interfaces every day', 'she designs user interfaces everyday'],
+    explanation: 'Simple Present for habitual action: "She designs user interfaces every day." 习惯性动作用一般现在时。',
+    flexibleGrading: true
+  },
+  {
+    section: 'D',
+    type: 'text',
+    instruction: 'Translate into English (Past Progressive). 翻译成英文（过去进行时）。',
+    sentence: '昨晚八点我正在写代码。',
+    answer: ['i was writing code at 8 last night', 'i was writing code at eight last night', 'i was coding at 8 last night', 'i was writing code at 8 pm last night', 'i was writing code at eight pm last night'],
+    explanation: 'Past Progressive for an action in progress at a specific past time: "I was writing code at 8 last night." 过去某一时刻正在进行的动作用过去进行时。',
+    flexibleGrading: true
+  },
+  {
+    section: 'D',
+    type: 'text',
+    instruction: 'Translate into English (Present Perfect). 翻译成英文（现在完成时）。',
+    sentence: '我已经完成了这个项目。',
+    answer: ['i have already finished this project', 'i have already completed this project', 'i have finished this project already', 'i have completed this project already', 'i have finished this project', 'i have completed this project'],
+    explanation: 'Present Perfect for a recently completed action with present relevance: "I have already finished this project." 表示已完成且与现在相关用现在完成时。',
+    flexibleGrading: true
+  },
+  {
+    section: 'D',
+    type: 'text',
+    instruction: 'Translate into English (Simple Future). 翻译成英文（一般将来时）。',
+    sentence: '明天我将学习英语语法。',
+    answer: ['i will study english grammar tomorrow', 'i will learn english grammar tomorrow', 'i am going to study english grammar tomorrow', 'i am going to learn english grammar tomorrow'],
+    explanation: 'Simple Future for a planned action: "I will study English grammar tomorrow." 计划中的未来动作用一般将来时。',
+    flexibleGrading: true
+  },
+  {
+    section: 'D',
+    type: 'text',
+    instruction: 'Translate into English (Past Perfect). 翻译成英文（过去完成时）。',
+    sentence: '在她到达之前，会议已经开始了。',
+    answer: ['the meeting had already started before she arrived', 'before she arrived the meeting had already started', 'the meeting had started before she arrived', 'before she arrived, the meeting had already started', 'the meeting had already begun before she arrived'],
+    explanation: 'Past Perfect for an action completed before another past action: "The meeting had already started before she arrived." 在过去某动作之前已完成的用过去完成时。',
+    flexibleGrading: true
+  }
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentQuestion = 0;
+let studentName = '';
+let answers = new Array(20).fill(null);
+let timerInterval = null;
+let startTime = null;
+let elapsedSeconds = 0;
+let titleClickCount = 0;
+
+// ============================================================
+//  UTILITY
+// ============================================================
+function $(id){ return document.getElementById(id) }
+
+function showToast(msg, type='info'){
+  const c = $('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast toast-' + type;
+  const icons = {success:'✅', error:'❌', info:'ℹ️'};
+  t.innerHTML = (icons[type]||'') + ' ' + msg;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(40px)'; t.style.transition='all .4s'; setTimeout(()=>t.remove(),400) }, 4000);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function formatTime(s){
+  const m = Math.floor(s/60);
+  const sec = s % 60;
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+// ============================================================
+//  SETTINGS / GITHUB
+// ============================================================
+function loadSettings(){
+  const s = localStorage.getItem('quiz_gh_settings');
+  if(s){
+    const d = JSON.parse(s);
+    $('ghOwner').value = d.owner || '';
+    $('ghRepo').value = d.repo || '';
+    $('ghToken').value = d.token || '';
+  }
+}
+function saveGitHubSettings(){
+  const d = { owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(), token: $('ghToken').value.trim() };
+  localStorage.setItem('quiz_gh_settings', JSON.stringify(d));
+  showToast('Settings saved! 设置已保存！', 'success');
+}
+function getGitHubSettings(){
+  const s = localStorage.getItem('quiz_gh_settings');
+  return s ? JSON.parse(s) : null;
+}
+function toggleSettings(){
+  const o = $('settingsOverlay');
+  o.classList.toggle('open');
+}
+async function testGitHubConnection(){
+  const s = getGitHubSettings();
+  if(!s || !s.owner || !s.repo || !s.token){
+    showToast('Please fill in all fields first. 请先填写所有字段。', 'error');
+    return;
+  }
+  try{
+    const r = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}`, {
+      headers: { 'Authorization': 'token ' + s.token, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if(r.ok){
+      const data = await r.json();
+      showToast(`Connected to ${data.full_name}! ✓ 连接成功！`, 'success');
+    } else {
+      const err = await r.json();
+      showToast(`Error: ${err.message || r.status}`, 'error');
+    }
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+  }
+}
+
+// ============================================================
+//  QUIZ LOGIC
+// ============================================================
+function startQuiz(){
+  studentName = $('studentName').value.trim();
+  if(!studentName){
+    showToast('Please enter your name. 请输入你的名字。', 'error');
+    return;
+  }
+  currentQuestion = 0;
+  answers = new Array(20).fill(null);
+  startTime = Date.now();
+  elapsedSeconds = 0;
+  timerInterval = setInterval(()=>{
+    elapsedSeconds = Math.floor((Date.now()-startTime)/1000);
+    $('timerDisplay').textContent = formatTime(elapsedSeconds);
+  }, 1000);
+
+  showScreen('screenQuiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQuestion];
+  const i = currentQuestion;
+
+  // Progress
+  const pct = ((i+1)/20)*100;
+  $('progressBar').style.width = pct + '%';
+  $('progressText').textContent = `Question ${i+1} / 20 · 第 ${i+1} 题`;
+
+  // Nav buttons
+  $('btnPrev').disabled = (i === 0);
+  $('btnNext').textContent = (i === 19) ? '🏁 Finish 完成' : 'Next 下一题 →';
+
+  // Build question HTML
+  let html = '';
+
+  // Section header (only on first question of each section)
+  if(q.sectionTitle){
+    html += `<div class="glass glass-sm" style="margin-bottom:16px;text-align:center">
+      <div class="section-badge">Section ${q.section}</div>
+      <h2 style="margin-bottom:4px">${q.sectionTitle}</h2>
+      <p class="subtitle">${q.sectionDesc}</p>
+    </div>`;
+  }
+
+  html += `<div class="glass question-card fade-in">`;
+  html += `<div class="q-number">Question ${i+1} · 第 ${i+1} 题 <span class="tag tag-${
+    q.section==='A'?'blue':q.section==='B'?'purple':q.section==='C'?'yellow':'green'
+  }" style="margin-left:8px">Section ${q.section}</span></div>`;
+  html += `<p class="q-text">${q.instruction}</p>`;
+  html += `<div class="q-sentence">${q.sentence}</div>`;
+
+  if(q.type === 'radio'){
+    html += `<div class="options-grid">`;
+    q.options.forEach((opt, oi) => {
+      const checked = answers[i] === oi ? 'checked' : '';
+      html += `<label class="option-card" onclick="selectOption(${i},${oi})">
+        <input type="radio" name="q${i}" value="${oi}" ${checked}>
+        <div class="radio-dot"></div>
+        <span class="option-text"><strong>${String.fromCharCode(65+oi)}.</strong> ${opt}</span>
+      </label>`;
+    });
+    html += `</div>`;
+  } else {
+    const val = answers[i] || '';
+    html += `<input class="input-field mt-12" id="textAnswer" placeholder="${q.section==='D'?'Type your translation here... 在此输入翻译...':'Type your answer here... 在此输入答案...'}" value="${val}" oninput="answers[${i}]=this.value">`;
+    if(q.flexibleGrading){
+      html += `<p class="q-hint mt-8">💡 Translation questions are graded flexibly by the teacher. 翻译题由老师灵活批改。</p>`;
+    }
+  }
+
+  html += `</div>`;
+  $('quizContent').innerHTML = html;
+}
+
+function selectOption(qi, oi){
+  answers[qi] = oi;
+}
+
+function nextQuestion(){
+  // Save text answer if applicable
+  const q = QUESTIONS[currentQuestion];
+  if(q.type === 'text'){
+    const el = document.getElementById('textAnswer');
+    if(el) answers[currentQuestion] = el.value;
+  }
+
+  if(currentQuestion === 19){
+    finishQuiz();
+    return;
+  }
+  currentQuestion++;
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevQuestion(){
+  const q = QUESTIONS[currentQuestion];
+  if(q.type === 'text'){
+    const el = document.getElementById('textAnswer');
+    if(el) answers[currentQuestion] = el.value;
+  }
+  if(currentQuestion > 0){
+    currentQuestion--;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ============================================================
+//  GRADING
+// ============================================================
+function checkAnswer(qi){
+  const q = QUESTIONS[qi];
+  const userAns = answers[qi];
+  if(userAns === null || userAns === undefined || userAns === '') return false;
+
+  if(q.type === 'radio'){
+    return userAns === q.answer;
+  } else {
+    // Text: check against array of acceptable answers
+    const cleaned = String(userAns).trim().toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ');
+    return q.answer.some(a => {
+      const ca = a.toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ');
+      return cleaned === ca || cleaned.includes(ca) || ca.includes(cleaned);
+    });
+  }
+}
+
+function getAnswerText(qi){
+  const q = QUESTIONS[qi];
+  const userAns = answers[qi];
+  if(userAns === null || userAns === undefined || userAns === '') return '(no answer 未作答)';
+  if(q.type === 'radio') return q.options[userAns];
+  return String(userAns);
+}
+
+function getCorrectText(qi){
+  const q = QUESTIONS[qi];
+  if(q.type === 'radio') return q.options[q.answer];
+  return q.answer[0];
+}
+
+// ============================================================
+//  FINISH & RESULTS
+// ============================================================
+function finishQuiz(){
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  const sectionScores = {A:0,B:0,C:0,D:0};
+  const results = [];
+
+  QUESTIONS.forEach((q, i) => {
+    const isCorrect = checkAnswer(i);
+    if(isCorrect){ correct++; sectionScores[q.section]++; }
+    results.push({
+      num: i+1,
+      section: q.section,
+      question: q.sentence,
+      instruction: q.instruction,
+      userAnswer: getAnswerText(i),
+      correctAnswer: getCorrectText(i),
+      isCorrect,
+      explanation: q.explanation,
+      flexibleGrading: q.flexibleGrading || false
+    });
+  });
+
+  // Show results screen
+  showScreen('screenResults');
+  $('resultStudentName').textContent = `${studentName} · ${new Date().toLocaleDateString('zh-CN')}`;
+
+  // Animate score ring
+  const pct = correct / 20;
+  const circumference = 2 * Math.PI * 80; // ~502
+  setTimeout(()=>{
+    $('scoreRing').style.strokeDashoffset = circumference * (1 - pct);
+  }, 300);
+
+  // Animate score number
+  let counted = 0;
+  const interval = setInterval(()=>{
+    counted++;
+    $('scoreNumber').textContent = counted;
+    if(counted >= correct) clearInterval(interval);
+  }, 60);
+
+  $('statCorrect').textContent = correct;
+  $('statWrong').textContent = 20 - correct;
+  $('statTime').textContent = formatTime(elapsedSeconds);
+  $('statPct').textContent = Math.round(pct*100) + '%';
+
+  // Section breakdown
+  let sbHtml = '<h3>📊 Section Breakdown · 各板块得分</h3><div class="result-grid" style="margin-top:16px">';
+  const sectionMeta = {
+    A: {label:'Sentence Patterns 句型', color:'var(--primary)', tag:'tag-blue'},
+    B: {label:'Tenses 时态', color:'var(--secondary)', tag:'tag-purple'},
+    C: {label:'Signal Words 标志词', color:'var(--warning)', tag:'tag-yellow'},
+    D: {label:'Translation 翻译', color:'var(--success)', tag:'tag-green'}
+  };
+  for(const s of ['A','B','C','D']){
+    const m = sectionMeta[s];
+    sbHtml += `<div class="result-stat">
+      <div class="num" style="color:${m.color}">${sectionScores[s]}/5</div>
+      <div class="lbl">${m.label}</div>
+    </div>`;
+  }
+  sbHtml += '</div>';
+  $('sectionBreakdown').innerHTML = sbHtml;
+
+  // Detailed review
+  let rvHtml = '';
+  results.forEach(r => {
+    const statusClass = r.isCorrect ? 'correct' : 'wrong';
+    const statusIcon = r.isCorrect ? '✅' : '❌';
+    const flexNote = r.flexibleGrading && !r.isCorrect ? ' <span style="color:var(--warning);font-size:.78rem">(Teacher will review · 老师将复核)</span>' : '';
+    rvHtml += `<div class="review-item">
+      <div class="review-q"><strong>Q${r.num} [${r.section}]</strong> ${r.question}</div>
+      <div class="review-status ${statusClass}">${statusIcon} ${r.isCorrect ? 'Correct 正确' : 'Incorrect 错误'}${flexNote}</div>
+      <div class="review-answers">
+        Your answer 你的答案: <span>${r.userAnswer}</span><br>
+        Correct answer 正确答案: <span style="color:var(--success)">${r.correctAnswer}</span>
+      </div>
+      <p class="q-hint mt-8">💡 ${r.explanation}</p>
+    </div>`;
+  });
+  $('reviewList').innerHTML = rvHtml;
+
+  // Store results for submission
+  window._quizResults = { studentName, correct, total:20, elapsedSeconds, sectionScores, results, date: new Date().toISOString() };
+}
+
+// ============================================================
+//  GITHUB SUBMISSION
+// ============================================================
+async function submitToGitHub(){
+  const s = getGitHubSettings();
+  if(!s || !s.owner || !s.repo || !s.token){
+    showToast('GitHub not configured. Open Settings (gear icon) to configure. GitHub 未配置，请点击齿轮图标进行设置。', 'error');
+    return;
+  }
+
+  const r = window._quizResults;
+  if(!r){ showToast('No results to submit. 没有可提交的结果。', 'error'); return; }
+
+  const btn = $('btnSubmitGH');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+  const dateStr = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+  const title = `[Quiz Result] ${r.studentName} - Lesson 3 - ${dateStr} - Score: ${r.correct}/${r.total}`;
+
+  let body = `# 📝 Quiz Result · 测验结果\n\n`;
+  body += `| Field | Value |\n|---|---|\n`;
+  body += `| **Student 学生** | ${r.studentName} |\n`;
+  body += `| **Score 分数** | ${r.correct} / ${r.total} (${Math.round(r.correct/r.total*100)}%) |\n`;
+  body += `| **Time 用时** | ${formatTime(r.elapsedSeconds)} |\n`;
+  body += `| **Date 日期** | ${r.date} |\n`;
+  body += `| **Section A** | ${r.sectionScores.A}/5 |\n`;
+  body += `| **Section B** | ${r.sectionScores.B}/5 |\n`;
+  body += `| **Section C** | ${r.sectionScores.C}/5 |\n`;
+  body += `| **Section D** | ${r.sectionScores.D}/5 |\n\n`;
+
+  body += `## 📋 Detailed Answers · 详细答案\n\n`;
+  body += `| # | Section | Question | Student Answer | Correct Answer | Result |\n`;
+  body += `|---|---|---|---|---|---|\n`;
+  r.results.forEach(res => {
+    const icon = res.isCorrect ? '✅' : '❌';
+    const ua = res.userAnswer.replace(/\|/g,'\\|').substring(0,80);
+    const ca = res.correctAnswer.replace(/\|/g,'\\|').substring(0,80);
+    const q = res.question.replace(/\|/g,'\\|').substring(0,60);
+    body += `| ${res.num} | ${res.section} | ${q} | ${ua} | ${ca} | ${icon} |\n`;
+  });
+
+  body += `\n---\n*Submitted automatically from Lesson 3 Quiz · 由第三课测验自动提交*\n`;
+
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues`, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'token ' + s.token,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        title: title,
+        body: body,
+        labels: ['quiz', 'lesson-3']
+      })
+    });
+
+    if(resp.ok || resp.status === 201){
+      const data = await resp.json();
+      showToast(`Submitted successfully! Issue #${data.number} created. 提交成功！`, 'success');
+      btn.innerHTML = '✅ Submitted 已提交';
+      btn.disabled = true;
+    } else {
+      const err = await resp.json();
+      showToast(`GitHub Error: ${err.message || resp.status}`, 'error');
+      btn.innerHTML = '📤 Submit to GitHub · 提交到 GitHub';
+      btn.disabled = false;
+    }
+  } catch(e){
+    showToast('Network error. Please try again. 网络错误，请重试。', 'error');
+    btn.innerHTML = '📤 Submit to GitHub · 提交到 GitHub';
+    btn.disabled = false;
+  }
+}
+
+// ============================================================
+//  TEACHER PANEL
+// ============================================================
+// Secret access: click title 5 times or Ctrl+Shift+T
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && e.shiftKey && e.key === 'T'){
+    e.preventDefault();
+    openTeacherPanel();
+  }
+});
+
+function openTeacherPanel(){
+  $('teacherOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeTeacherPanel(){
+  $('teacherOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function fetchSubmissions(){
+  const s = getGitHubSettings();
+  if(!s || !s.owner || !s.repo || !s.token){
+    showToast('GitHub not configured. 请先配置 GitHub。', 'error');
+    return;
+  }
+
+  $('teacherIssueList').innerHTML = '<div class="text-center" style="padding:30px"><span class="spinner"></span> Loading...</div>';
+
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues?labels=quiz,lesson-3&state=all&per_page=50&sort=created&direction=desc`, {
+      headers: { 'Authorization': 'token ' + s.token, 'Accept': 'application/vnd.github.v3+json' }
+    });
+
+    if(!resp.ok){
+      const err = await resp.json();
+      showToast(`Error: ${err.message}`, 'error');
+      $('teacherIssueList').innerHTML = `<p style="color:var(--danger);text-align:center">Error loading issues.</p>`;
+      return;
+    }
+
+    const issues = await resp.json();
+    $('issueCount').textContent = `${issues.length} submission${issues.length!==1?'s':''}`;
+
+    if(issues.length === 0){
+      $('teacherIssueList').innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:30px">No submissions found. 暂无提交。</p>';
+      return;
+    }
+
+    let html = '';
+    issues.forEach(issue => {
+      const stateColor = issue.state === 'open' ? 'var(--success)' : 'var(--text-dim)';
+      const stateLabel = issue.state === 'open' ? '🟢 Open 待批改' : '✅ Closed 已批改';
+      const date = new Date(issue.created_at).toLocaleString('zh-CN');
+
+      html += `<div class="issue-card">
+        <div class="issue-title">${issue.title}</div>
+        <div class="issue-meta">
+          <span style="color:${stateColor}">${stateLabel}</span>
+          <span>📅 ${date}</span>
+          <span>#${issue.number}</span>
+          ${issue.labels.map(l=>`<span class="issue-label">${l.name}</span>`).join('')}
+        </div>
+        <div class="issue-body-preview">${issue.body ? issue.body.substring(0, 800) : '(no body)'}</div>
+        <div class="issue-actions">
+          <button class="btn btn-sm btn-outline" onclick="window.open('${issue.html_url}','_blank')">🔗 View on GitHub</button>
+          ${issue.state === 'open' ? `
+            <button class="btn btn-sm btn-outline" onclick="addTeacherComment(${issue.number})">💬 Add Comment 添加评语</button>
+            <button class="btn btn-sm btn-success" onclick="closeIssue(${issue.number})">✅ Mark Graded 标记已批改</button>
+          ` : ''}
+        </div>
+      </div>`;
+    });
+
+    $('teacherIssueList').innerHTML = html;
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+    $('teacherIssueList').innerHTML = `<p style="color:var(--danger);text-align:center">Network error.</p>`;
+  }
+}
+
+async function addTeacherComment(issueNum){
+  const comment = prompt('Enter your comment / feedback for this submission:\n请输入你对此次提交的评语：');
+  if(!comment) return;
+
+  const s = getGitHubSettings();
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues/${issueNum}/comments`, {
+      method:'POST',
+      headers:{'Authorization':'token '+s.token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body: JSON.stringify({ body: `## 🎓 Teacher Feedback · 教师评语\n\n${comment}\n\n---\n*Posted from Teacher Panel*` })
+    });
+    if(resp.ok){
+      showToast('Comment added! 评语已添加！', 'success');
+    } else {
+      showToast('Failed to add comment. 添加评语失败。', 'error');
+    }
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+  }
+}
+
+async function closeIssue(issueNum){
+  if(!confirm('Mark this submission as graded (close the issue)?\n确认将此提交标记为已批改（关闭 Issue）？')) return;
+
+  const s = getGitHubSettings();
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues/${issueNum}`, {
+      method:'PATCH',
+      headers:{'Authorization':'token '+s.token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body: JSON.stringify({ state: 'closed' })
+    });
+    if(resp.ok){
+      showToast('Issue closed! Marked as graded. 已标记为已批改。', 'success');
+      fetchSubmissions();
+    } else {
+      showToast('Failed to close issue. 关闭 Issue 失败。', 'error');
+    }
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+  }
+}
+
+// ============================================================
+//  TITLE CLICK COUNTER (secret teacher access)
+// ============================================================
+document.addEventListener('click', e => {
+  // Check if clicked on main title
+  const h1 = e.target.closest('h1');
+  if(h1 && h1.closest('#screenWelcome')){
+    titleClickCount++;
+    if(titleClickCount >= 5){
+      titleClickCount = 0;
+      openTeacherPanel();
+    }
+  } else {
+    titleClickCount = 0;
+  }
+});
+
+// ============================================================
+//  KEYBOARD NAVIGATION
+// ============================================================
+document.addEventListener('keydown', e => {
+  if($('screenQuiz').classList.contains('active')){
+    if(e.key === 'ArrowRight' || e.key === 'Enter'){
+      if(document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+        e.preventDefault();
+        nextQuestion();
+      } else if(e.key === 'Enter' && document.activeElement.id === 'textAnswer'){
+        // Don't prevent default for Enter in text fields
+      }
+    }
+    if(e.key === 'ArrowLeft'){
+      if(document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+        e.preventDefault();
+        prevQuestion();
+      }
+    }
+    // Number keys for radio options
+    if(['1','2','3','4','5'].includes(e.key)){
+      const q = QUESTIONS[currentQuestion];
+      if(q.type === 'radio'){
+        const idx = parseInt(e.key) - 1;
+        if(idx < q.options.length){
+          selectOption(currentQuestion, idx);
+          renderQuestion();
+        }
+      }
+    }
+  }
+});
+
+// ============================================================
+//  INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadSettings();
+});
+</script>
+</body>
+</html>

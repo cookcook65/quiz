@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2 Presentation: Word Magic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+
+        :root {
+            --bg-color: #050811;
+            --surface-bg: rgba(17, 24, 39, 0.7);
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --secondary: #8b5cf6;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --pink: #ec4899;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden; 
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .presentation {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: scale(0.95);
+            padding: 4rem;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--surface-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .slide-tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            text-transform: uppercase;
+        }
+
+        .slide-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .slide-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .metaphor-box {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 6px solid var(--secondary);
+            padding: 2rem;
+            border-radius: 0 16px 16px 0;
+            font-size: 1.3rem;
+            line-height: 1.7;
+        }
+
+        .formula {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2.5rem;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-top: 3rem;
+            border: 1px dashed rgba(139, 92, 246, 0.5);
+        }
+
+        .formula-part {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .vocab-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .suffix-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: #93c5fd;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+        }
+
+        .suffix-badge {
+            background: rgba(139, 92, 246, 0.2);
+            color: #c4b5fd;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+
+        .example-list { list-style: none; font-size: 1.4rem; }
+        .example-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+        .example-item:last-child { border-bottom: none; }
+        .root { color: var(--text-muted); width: 120px; }
+        .arrow { color: var(--primary); margin: 0 15px; }
+        .derived { font-weight: 700; color: #fff; flex: 1; }
+        .meaning { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Workshop Interactive */
+        .workshop-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            font-size: 1.4rem;
+        }
+
+        .ws-root { width: 180px; font-weight: 600;}
+        .ws-arrow { color: var(--text-muted); }
+        
+        .btn-reveal {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: auto;
+        }
+
+        .btn-reveal:hover { background: #2563eb; transform: scale(1.05); }
+
+        .answer-box {
+            font-weight: 800;
+            color: var(--success);
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            width: 250px;
+            text-align: right;
+        }
+
+        .show-answer .answer-box { opacity: 1; }
+        .show-answer .btn-reveal { display: none; }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-nav {
+            background: transparent;
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-nav:hover { background: rgba(255, 255, 255, 0.1); }
+        .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .progress-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 1rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2rem;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation" id="presentation">
+
+        <!-- Slide 1: Cover & Metaphor -->
+        <div class="slide active">
+            <div class="slide-content">
+                <span class="slide-tag">Module 2</span>
+                <h1 class="slide-title">Word Magic:<br>The Designer's Approach</h1>
+                <p class="slide-subtitle">词性转换与构词法 —— 用Figma思维背单词</p>
+                
+                <div class="metaphor-box">
+                    <p>💡 <strong>学习心法：</strong> 英语构词就像在 Figma 里做 Component（组件）。</p><br>
+                    <p>• <strong>Root Word（词根）</strong> = Master Component（主组件）</p>
+                    <p>• <strong>Suffix（后缀）</strong> = Variants（变体，用来改变属性/词性/时态）</p>
+                </div>
+
+                <div class="formula">
+                    <span class="formula-part">Root</span>
+                    <span class="plus">+</span>
+                    <span class="formula-part" style="color: #c4b5fd;">Suffix</span>
+                    <span class="plus">=</span>
+                    <span class="formula-part" style="color: #93c5fd;">New Variant</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Nouns of People -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="slide-tag">Pattern 1</span>
+                <h2 class="slide-title">Nouns of People</h2>
+                <p class="slide-subtitle">代表“某种身份/职业的人”的后缀组件</p>
+
+                <div class="grid-2">
+                    <div class="vocab-card">
+                        <div class="suffix-title">
+                            -er / -or
+                            <span class="suffix-badge">The Doer (做动作的人)</span>
+                        </div>
+                        <ul class="example-list">
+                            <li class="example-item">
+                                <span class="root">Design</span><span class="arrow">→</span>
+                                <span class="derived">Design<b>er</b></span>
+                                <span class="meaning">设计师</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Drive</span><span class="arrow">→</span>
+                                <span class="derived">Driv<b>er</b></span>
+                                <span class="meaning">驾驶员</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Create</span><span class="arrow">→</span>
+                                <span class="derived">Creat<b>or</b></span>
+                                <span class="meaning">创作者</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="vocab-card">
+                        <div class="suffix-title">
+                            -ist
+                            <span class="suffix-badge">The Expert (专业人士)</span>
+                        </div>
+                        <ul class="example-list">
+                            <li class="example-item">
+                                <span class="root">Art</span><span class="arrow">→</span>
+                                <span class="derived">Art<b>ist</b></span>
+                                <span class="meaning">艺术家</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Special</span><span class="arrow">→</span>
+                                <span class="derived">Special<b>ist</b></span>
+                                <span class="meaning">专家</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Tour</span><span class="arrow">→</span>
+                                <span class="derived">Tour<b>ist</b></span>
+                                <span class="meaning">游客</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Action to Concept -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="slide-tag">Pattern 2</span>
+                <h2 class="slide-title">Action to Concept</h2>
+                <p class="slide-subtitle">动词变抽象名词：HMI PRD文档高频用法</p>
+
+                <div class="grid-2">
+                    <div class="vocab-card">
+                        <div class="suffix-title">
+                            -ment
+                            <span class="suffix-badge">The Result (动作的结果)</span>
+                        </div>
+                        <ul class="example-list">
+                            <li class="example-item">
+                                <span class="root">Align</span><span class="arrow">→</span>
+                                <span class="derived">Align<b>ment</b></span>
+                                <span class="meaning">对齐方式</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Develop</span><span class="arrow">→</span>
+                                <span class="derived">Develop<b>ment</b></span>
+                                <span class="meaning">开发</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Require</span><span class="arrow">→</span>
+                                <span class="derived">Require<b>ment</b></span>
+                                <span class="meaning">需求</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="vocab-card">
+                        <div class="suffix-title">
+                            -tion / -sion
+                            <span class="suffix-badge">The Process (动作的过程)</span>
+                        </div>
+                        <ul class="example-list">
+                            <li class="example-item">
+                                <span class="root">Interact</span><span class="arrow">→</span>
+                                <span class="derived">Interac<b>tion</b></span>
+                                <span class="meaning">交互</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Animate</span><span class="arrow">→</span>
+                                <span class="derived">Anima<b>tion</b></span>
+                                <span class="meaning">动画</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Navigate</span><span class="arrow">→</span>
+                                <span class="derived">Naviga<b>tion</b></span>
+                                <span class="meaning">导航</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Tenses as Variants (NEW) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="slide-tag" style="background: rgba(236, 72, 153, 0.15); color: #f472b6; border-color: rgba(236, 72, 153, 0.3);">Pattern 3</span>
+                <h2 class="slide-title">Tenses as Variants</h2>
+                <p class="slide-subtitle">用交互状态（UI States）理解动词的时态后缀</p>
+
+                <div class="grid-2">
+                    <div class="vocab-card">
+                        <div class="suffix-title" style="color: #f472b6;">
+                            -ed 
+                            <span class="suffix-badge" style="background: rgba(236, 72, 153, 0.2); color: #fbcfe8;">Completed State (已完成)</span>
+                        </div>
+                        <ul class="example-list">
+                            <li class="example-item">
+                                <span class="root">Click</span><span class="arrow" style="color: var(--pink);">→</span>
+                                <span class="derived">Click<b>ed</b></span>
+                                <span class="meaning">已点击</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Save</span><span class="arrow" style="color: var(--pink);">→</span>
+                                <span class="derived">Sav<b>ed</b></span>
+                                <span class="meaning">已保存</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Design</span><span class="arrow" style="color: var(--pink);">→</span>
+                                <span class="derived">Design<b>ed</b></span>
+                                <span class="meaning">设计完成的</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="vocab-card">
+                        <div class="suffix-title" style="color: #34d399;">
+                            -ing
+                            <span class="suffix-badge" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7;">Loading State (进行中)</span>
+                        </div>
+                        <ul class="example-list">
+                            <li class="example-item">
+                                <span class="root">Load</span><span class="arrow" style="color: var(--success);">→</span>
+                                <span class="derived">Load<b>ing</b></span>
+                                <span class="meaning">加载中</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Render</span><span class="arrow" style="color: var(--success);">→</span>
+                                <span class="derived">Render<b>ing</b></span>
+                                <span class="meaning">渲染中</span>
+                            </li>
+                            <li class="example-item">
+                                <span class="root">Sync</span><span class="arrow" style="color: var(--success);">→</span>
+                                <span class="derived">Sync<b>ing</b></span>
+                                <span class="meaning">同步中</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Interactive Workshop -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="slide-tag">Workshop</span>
+                <h2 class="slide-title">HMI Component Match</h2>
+                <p class="slide-subtitle">实战演练：请根据动词提示，说出UI界面中对应的名词状态或时态词缀！</p>
+
+                <div class="workshop-container">
+                    
+                    <div class="workshop-item" id="ws1">
+                        <div class="ws-root">1. Set (设置)</div>
+                        <span class="ws-arrow">+ noun suffix = </span>
+                        <button class="btn-reveal" onclick="revealAnswer('ws1')">Reveal Answer</button>
+                        <div class="answer-box">Setting(s)</div>
+                    </div>
+                    
+                    <div class="workshop-item" id="ws2">
+                        <div class="ws-root">2. Connect (连接)</div>
+                        <span class="ws-arrow">+ noun suffix = </span>
+                        <button class="btn-reveal" onclick="revealAnswer('ws2')">Reveal Answer</button>
+                        <div class="answer-box">Connection</div>
+                    </div>
+
+                    <div class="workshop-item" id="ws3">
+                        <div class="ws-root" style="color:#f472b6;">3. Delete (删除)</div>
+                        <span class="ws-arrow">+ completed state = </span>
+                        <button class="btn-reveal" style="background:#ec4899;" onclick="revealAnswer('ws3')">Reveal Answer</button>
+                        <div class="answer-box" style="color:#f472b6;">Deleted</div>
+                    </div>
+
+                    <div class="workshop-item" id="ws4">
+                        <div class="ws-root" style="color:#34d399;">4. Process (处理)</div>
+                        <span class="ws-arrow">+ loading state = </span>
+                        <button class="btn-reveal" style="background:#10b981;" onclick="revealAnswer('ws4')">Reveal Answer</button>
+                        <div class="answer-box" style="color:#34d399;">Processing</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)" disabled>◀ Prev</button>
+        <div class="progress-dots" id="dotsContainer">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">Next ▶</button>
+    </div>
+    
+    <div class="hint">Use ← / → arrow keys to navigate</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateNav() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentSlide) dot.classList.add('active');
+            });
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+            updateNav();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        function revealAnswer(id) {
+            document.getElementById(id).classList.add('show-answer');
+        }
+    </script>
+</body>
+</html>

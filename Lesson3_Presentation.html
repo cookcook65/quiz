@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3: English Grammar Mastery — 英语语法全攻略</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+
+        :root {
+            --bg-color: #050811;
+            --surface-bg: rgba(17, 24, 39, 0.75);
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --secondary: #8b5cf6;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --pink: #ec4899;
+            --cyan: #06b6d4;
+            --orange: #f97316;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+        }
+
+        /* ===== Floating Particles ===== */
+        .particles {
+            position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;
+        }
+        .particle {
+            position: absolute; border-radius: 50%; opacity: 0.3;
+            animation: floatParticle linear infinite;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .presentation { width: 100%; height: 100%; position: relative; z-index: 1; }
+
+        .slide {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+            transform: scale(0.92) translateY(20px);
+            padding: 3rem;
+        }
+        .slide.active {
+            opacity: 1; visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        .slide-content {
+            width: 100%; max-width: 1200px;
+            background: var(--surface-bg);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 3rem 3.5rem;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .slide-content::-webkit-scrollbar { width: 4px; }
+        .slide-content::-webkit-scrollbar-track { background: transparent; }
+        .slide-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+        .slide-tag {
+            display: inline-block; padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.15); color: #60a5fa;
+            border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 2px; margin-bottom: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3); text-transform: uppercase;
+        }
+
+        .slide-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        .slide-subtitle {
+            font-size: 1.2rem; color: var(--text-muted);
+            margin-bottom: 2rem; font-weight: 400;
+        }
+
+        /* ===== Tense Color System ===== */
+        .color-present { --tense-color: #3b82f6; --tense-bg: rgba(59,130,246,0.12); }
+        .color-past { --tense-color: #f59e0b; --tense-bg: rgba(245,158,11,0.12); }
+        .color-future { --tense-color: #10b981; --tense-bg: rgba(16,185,129,0.12); }
+        .color-perfect { --tense-color: #ec4899; --tense-bg: rgba(236,72,153,0.12); }
+        .color-progressive { --tense-color: #06b6d4; --tense-bg: rgba(6,182,212,0.12); }
+
+        /* ===== Grid Layouts ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+
+        /* ===== Content Cards ===== */
+        .card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+
+        .badge {
+            display: inline-block; padding: 0.25rem 0.7rem;
+            border-radius: 8px; font-size: 0.75rem; font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ===== Sentence Pattern Cards ===== */
+        .pattern-card {
+            background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 1.2rem; text-align: center;
+            transition: all 0.3s;
+        }
+        .pattern-card:hover { border-color: var(--primary); transform: scale(1.03); }
+        .pattern-formula {
+            font-family: 'Montserrat', sans-serif; font-size: 1.1rem;
+            font-weight: 700; color: #93c5fd; margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .pattern-example {
+            font-size: 0.9rem; color: var(--text-muted);
+            font-style: italic; margin-bottom: 0.3rem;
+        }
+        .pattern-cn { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+        /* ===== Tense Box ===== */
+        .tense-box {
+            border-left: 4px solid var(--tense-color, var(--primary));
+            background: var(--tense-bg, rgba(59,130,246,0.1));
+            border-radius: 0 14px 14px 0;
+            padding: 1.5rem; margin-bottom: 1rem;
+        }
+        .tense-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem; font-weight: 700;
+            color: var(--tense-color, var(--primary));
+            margin-bottom: 0.4rem;
+        }
+        .tense-cn { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+        .tense-formula-inline {
+            display: inline-block; background: rgba(0,0,0,0.3);
+            padding: 0.3rem 0.8rem; border-radius: 8px;
+            font-family: 'Montserrat', sans-serif; font-size: 0.95rem;
+            color: #fff; margin-bottom: 0.5rem;
+        }
+        .tense-example {
+            font-size: 0.95rem; color: var(--text-muted);
+            padding-left: 1rem; border-left: 2px dashed rgba(255,255,255,0.1);
+            margin-top: 0.5rem;
+        }
+        .tense-example em { color: var(--tense-color, var(--primary)); font-style: normal; font-weight: 600; }
+
+        /* ===== Signal Words ===== */
+        .signal-tag {
+            display: inline-block; padding: 0.2rem 0.6rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px; font-size: 0.8rem; margin: 0.15rem;
+            color: var(--tense-color, #94a3b8); font-weight: 500;
+        }
+
+        /* ===== Timeline ===== */
+        .timeline-container {
+            position: relative; padding: 1rem 0;
+            display: flex; justify-content: center; align-items: center;
+            margin: 1.5rem 0;
+        }
+        .timeline-line {
+            width: 80%; height: 3px;
+            background: linear-gradient(90deg, var(--warning), var(--primary), var(--success));
+            border-radius: 2px; position: relative;
+        }
+        .timeline-marker {
+            position: absolute; top: 50%; transform: translate(-50%, -50%);
+            width: 16px; height: 16px; border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        .timeline-label {
+            position: absolute; top: -38px; transform: translateX(-50%);
+            font-size: 0.7rem; font-weight: 600; white-space: nowrap;
+            text-align: center; color: var(--text-muted);
+        }
+        .timeline-label-bottom {
+            position: absolute; top: 22px; transform: translateX(-50%);
+            font-size: 0.65rem; white-space: nowrap; text-align: center;
+        }
+
+        /* ===== Metaphor Box ===== */
+        .metaphor-box {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 5px solid var(--secondary);
+            padding: 1.5rem; border-radius: 0 14px 14px 0;
+            font-size: 1.05rem; line-height: 1.7;
+        }
+
+        /* ===== Workshop Interactive ===== */
+        .workshop-item {
+            display: flex; align-items: center; gap: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem 1.5rem; border-radius: 14px;
+            margin-bottom: 1rem; border: 1px solid var(--border-color);
+            font-size: 1.05rem; flex-wrap: wrap;
+        }
+        .ws-num { color: var(--primary); font-weight: 700; font-size: 1.1rem; min-width: 30px; }
+        .ws-question { flex: 1; min-width: 200px; }
+        .btn-reveal {
+            background: var(--primary); color: #fff; border: none;
+            padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem;
+            font-weight: 600; cursor: pointer; transition: all 0.25s;
+            white-space: nowrap;
+        }
+        .btn-reveal:hover { background: #2563eb; transform: scale(1.05); }
+        .answer-box {
+            font-weight: 700; color: var(--success); font-size: 1.1rem;
+            opacity: 0; transition: opacity 0.4s, transform 0.4s;
+            transform: translateX(-10px); min-width: 150px;
+        }
+        .show-answer .answer-box { opacity: 1; transform: translateX(0); }
+        .show-answer .btn-reveal { display: none; }
+
+        /* ===== Comparison Table ===== */
+        .compare-table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            font-size: 0.85rem; border-radius: 14px; overflow: hidden;
+        }
+        .compare-table th {
+            background: rgba(59, 130, 246, 0.2); padding: 0.8rem;
+            font-weight: 600; text-align: left; border-bottom: 1px solid var(--border-color);
+        }
+        .compare-table td {
+            padding: 0.7rem 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+            vertical-align: top;
+        }
+        .compare-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+        .compare-table tr:hover td { background: rgba(59,130,246,0.06); }
+
+        /* ===== Navigation ===== */
+        .controls {
+            position: fixed; bottom: 1.5rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 1rem; z-index: 100;
+            background: rgba(0, 0, 0, 0.6); padding: 0.6rem 1.2rem;
+            border-radius: 30px; backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            align-items: center;
+        }
+        .btn-nav {
+            background: transparent; color: #fff; border: none;
+            font-size: 1rem; cursor: pointer; padding: 0.4rem 0.8rem;
+            border-radius: 8px; transition: background 0.2s;
+        }
+        .btn-nav:hover { background: rgba(255, 255, 255, 0.1); }
+        .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .progress-dots { display: flex; align-items: center; gap: 0.35rem; margin: 0 0.5rem; }
+        .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.15); transition: all 0.3s; cursor: pointer;
+        }
+        .dot.active { background: var(--primary); box-shadow: 0 0 8px var(--primary-glow); transform: scale(1.3); }
+        .dot:hover { background: rgba(255,255,255,0.4); }
+
+        .slide-counter {
+            font-size: 0.8rem; color: var(--text-muted);
+            font-weight: 500; min-width: 50px; text-align: center;
+        }
+
+        .hint {
+            position: fixed; bottom: 1.5rem; right: 1.5rem;
+            color: rgba(255,255,255,0.2); font-size: 0.75rem;
+        }
+
+        /* ===== Misc ===== */
+        .highlight { color: var(--primary); font-weight: 600; }
+        .highlight-pink { color: var(--pink); font-weight: 600; }
+        .highlight-green { color: var(--success); font-weight: 600; }
+        .highlight-yellow { color: var(--warning); font-weight: 600; }
+        .highlight-cyan { color: var(--cyan); font-weight: 600; }
+
+        .emoji { font-size: 1.4rem; }
+        .divider { height: 1px; background: var(--border-color); margin: 1.5rem 0; }
+
+        .tip-box {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px; padding: 1rem 1.2rem;
+            font-size: 0.9rem; color: #6ee7b7; margin-top: 1rem;
+        }
+
+        .quiz-link-box {
+            background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(139,92,246,0.15));
+            border: 1px solid rgba(139,92,246,0.3);
+            border-radius: 16px; padding: 2rem; text-align: center;
+            margin-top: 1.5rem;
+        }
+        .quiz-link-box a {
+            color: #c4b5fd; font-size: 1.2rem; font-weight: 600;
+            text-decoration: none; transition: color 0.3s;
+        }
+        .quiz-link-box a:hover { color: #e9d5ff; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.5s ease-out forwards; }
+    </style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<div class="presentation" id="presentation">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <div class="slide active">
+        <div class="slide-content" style="text-align:center;">
+            <span class="slide-tag">Module 3</span>
+            <h1 class="slide-title">Grammar Architect<br>语法全攻略</h1>
+            <p class="slide-subtitle">从句型到时态 — 像搭建界面一样搭建英语句子</p>
+            <div class="metaphor-box" style="text-align:left;">
+                <p><span class="emoji">🏗️</span> <strong>本课心法：</strong> 写英语句子就像画 UI Layout（布局）。</p><br>
+                <p>• <strong>句型 Sentence Pattern</strong> = Layout Grid（布局网格，决定结构）</p>
+                <p>• <strong>时态 Tense</strong> = Animation Timeline（动画时间轴，决定"什么时候发生"）</p>
+                <p>• <strong>标志词 Signal Words</strong> = Trigger Events（触发条件，告诉你该用哪个时态）</p>
+            </div>
+            <div style="margin-top:2rem; color:var(--text-muted); font-size:0.9rem;">
+                <span class="emoji">⌨️</span> 按 ← → 方向键翻页 &nbsp;|&nbsp; 共 <span id="totalSlides"></span> 页
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 2: PARTS OF SPEECH OVERVIEW ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag">Warm Up</span>
+            <h2 class="slide-title">Parts of Speech 词类速览</h2>
+            <p class="slide-subtitle">英语的 10 大"UI 组件类型"，每种词都有自己的角色</p>
+            <div class="grid-5">
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#3b82f6;">n.</div>
+                    <div class="pattern-example">Noun 名词</div>
+                    <div class="pattern-cn">人/事/物的名称</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#ec4899;">v.</div>
+                    <div class="pattern-example">Verb 动词</div>
+                    <div class="pattern-cn">动作或状态</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#10b981;">adj.</div>
+                    <div class="pattern-example">Adjective 形容词</div>
+                    <div class="pattern-cn">修饰名词</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#f59e0b;">adv.</div>
+                    <div class="pattern-example">Adverb 副词</div>
+                    <div class="pattern-cn">修饰动词/形容词</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#06b6d4;">pron.</div>
+                    <div class="pattern-example">Pronoun 代词</div>
+                    <div class="pattern-cn">代替名词</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#8b5cf6;">art.</div>
+                    <div class="pattern-example">Article 冠词</div>
+                    <div class="pattern-cn">a / an / the</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#f97316;">prep.</div>
+                    <div class="pattern-example">Preposition 介词</div>
+                    <div class="pattern-cn">in / at / on...</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#14b8a6;">conj.</div>
+                    <div class="pattern-example">Conjunction 连词</div>
+                    <div class="pattern-cn">and / but / or</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#a78bfa;">num.</div>
+                    <div class="pattern-example">Numeral 数词</div>
+                    <div class="pattern-cn">数量/顺序</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-formula" style="color:#fb7185;">int.</div>
+                    <div class="pattern-example">Interjection 感叹词</div>
+                    <div class="pattern-cn">Oh! / Wow!</div>
+                </div>
+            </div>
+            <div class="tip-box">
+                <span class="emoji">💡</span> <strong>记忆口诀：</strong>名动形副代，冠介连数叹 — 十大词类全装下！
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 3: SENTENCE COMPONENTS ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag">Foundation</span>
+            <h2 class="slide-title">Sentence Components 句子成分</h2>
+            <p class="slide-subtitle">每个成分就像 UI 组件在 Layout 中的角色</p>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title"><span style="color:#3b82f6;">①</span> Subject 主语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">句子的"主角"，由名词/代词充当</p>
+                    <p style="font-size:0.85rem;color:#60a5fa;margin-top:0.3rem;">= UI 中的 Main Container</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#ec4899;">②</span> Predicate 谓语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">主角"做什么"，由动词充当</p>
+                    <p style="font-size:0.85rem;color:#f472b6;margin-top:0.3rem;">= UI 中的 Action / Event</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#10b981;">③</span> Object 宾语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">动作的接收者，名词/代词</p>
+                    <p style="font-size:0.85rem;color:#34d399;margin-top:0.3rem;">= UI 中的 Target Element</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#f59e0b;">④</span> Predicative 表语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">跟在系动词后，说明主语的状态</p>
+                    <p style="font-size:0.85rem;color:#fbbf24;margin-top:0.3rem;">= UI 中的 State Description</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#8b5cf6;">⑤</span> Attribute 定语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">修饰限定名词</p>
+                    <p style="font-size:0.85rem;color:#a78bfa;margin-top:0.3rem;">= UI 中的 Style / Property</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#06b6d4;">⑥</span> Adverbial 状语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">修饰动词/形容词，说明时间地点方式</p>
+                    <p style="font-size:0.85rem;color:#22d3ee;margin-top:0.3rem;">= UI 中的 Animation Config</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#f97316;">⑦</span> Complement 补语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">补充说明主语或宾语</p>
+                    <p style="font-size:0.85rem;color:#fb923c;margin-top:0.3rem;">= UI 中的 Tooltip / Label</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span style="color:#a3e635;">⑧</span> Appositive 同位语</div>
+                    <p style="color:var(--text-muted);font-size:0.9rem;">并列名词代词，进一步解释</p>
+                    <p style="font-size:0.85rem;color:#bef264;margin-top:0.3rem;">= UI 中的 Subtitle</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 4: FIVE BASIC SENTENCE PATTERNS ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag">Core Patterns</span>
+            <h2 class="slide-title">5 Layout Patterns 五大基本句型</h2>
+            <p class="slide-subtitle">所有英语句子都基于这 5 种"布局模板"</p>
+            <div class="grid-5">
+                <div class="pattern-card" style="border-color:rgba(59,130,246,0.3);">
+                    <div class="pattern-formula">S + V</div>
+                    <div class="pattern-example">He runs.</div>
+                    <div class="pattern-cn">他跑步。</div>
+                    <div style="margin-top:0.5rem;"><span class="badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">主+谓</span></div>
+                </div>
+                <div class="pattern-card" style="border-color:rgba(236,72,153,0.3);">
+                    <div class="pattern-formula">S + V + O</div>
+                    <div class="pattern-example">I like apples.</div>
+                    <div class="pattern-cn">我喜欢苹果。</div>
+                    <div style="margin-top:0.5rem;"><span class="badge" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">主+谓+宾</span></div>
+                </div>
+                <div class="pattern-card" style="border-color:rgba(16,185,129,0.3);">
+                    <div class="pattern-formula">S + V + C</div>
+                    <div class="pattern-example">She is beautiful.</div>
+                    <div class="pattern-cn">她很美丽。</div>
+                    <div style="margin-top:0.5rem;"><span class="badge" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">主+系+表</span></div>
+                </div>
+                <div class="pattern-card" style="border-color:rgba(245,158,11,0.3);">
+                    <div class="pattern-formula">S+V+O+O</div>
+                    <div class="pattern-example">She shows me a book.</div>
+                    <div class="pattern-cn">她给我看书。</div>
+                    <div style="margin-top:0.5rem;"><span class="badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;">主+谓+宾+宾</span></div>
+                </div>
+                <div class="pattern-card" style="border-color:rgba(139,92,246,0.3);">
+                    <div class="pattern-formula">S+V+O+C</div>
+                    <div class="pattern-example">She made John sad.</div>
+                    <div class="pattern-cn">她使John伤心。</div>
+                    <div style="margin-top:0.5rem;"><span class="badge" style="background:rgba(139,92,246,0.2);color:#c4b5fd;">主+谓+宾+补</span></div>
+                </div>
+            </div>
+            <div class="tip-box">
+                <span class="emoji">🎯</span> <strong>设计师快速理解：</strong> SV = 最简组件 | SVO = 按钮点击目标 | SVC = 状态描述 | SVOO = 数据传递 | SVOC = 属性变更
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 5: TENSE TIMELINE OVERVIEW ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(6,182,212,0.15);color:#22d3ee;border-color:rgba(6,182,212,0.3);">Tense System</span>
+            <h2 class="slide-title">Tense Timeline 时态全景图</h2>
+            <p class="slide-subtitle">8 种时态 = 动画时间轴上的 8 个关键帧</p>
+
+            <div class="timeline-container" style="height:80px;">
+                <div class="timeline-line">
+                    <div class="timeline-marker" style="left:10%;background:var(--warning);">
+                        <div class="timeline-label">Past Perfect<br>过去完成时</div>
+                        <div class="timeline-label-bottom" style="color:var(--warning);">had done</div>
+                    </div>
+                    <div class="timeline-marker" style="left:25%;background:var(--warning);">
+                        <div class="timeline-label">Simple Past<br>一般过去时</div>
+                        <div class="timeline-label-bottom" style="color:var(--warning);">did</div>
+                    </div>
+                    <div class="timeline-marker" style="left:35%;background:var(--orange);">
+                        <div class="timeline-label">Past Progressive<br>过去进行时</div>
+                        <div class="timeline-label-bottom" style="color:var(--orange);">was doing</div>
+                    </div>
+                    <div class="timeline-marker" style="left:50%;background:var(--primary);width:20px;height:20px;border-width:3px;">
+                        <div class="timeline-label" style="font-weight:700;color:#fff;">NOW 现在</div>
+                    </div>
+                    <div class="timeline-marker" style="left:58%;background:var(--primary);">
+                        <div class="timeline-label-bottom" style="color:var(--primary);">do/does</div>
+                    </div>
+                    <div class="timeline-marker" style="left:68%;background:var(--cyan);">
+                        <div class="timeline-label">Present Prog.<br>现在进行</div>
+                        <div class="timeline-label-bottom" style="color:var(--cyan);">is doing</div>
+                    </div>
+                    <div class="timeline-marker" style="left:78%;background:var(--pink);">
+                        <div class="timeline-label">Present Perf.<br>现在完成</div>
+                        <div class="timeline-label-bottom" style="color:var(--pink);">have done</div>
+                    </div>
+                    <div class="timeline-marker" style="left:90%;background:var(--success);">
+                        <div class="timeline-label">Future<br>将来时</div>
+                        <div class="timeline-label-bottom" style="color:var(--success);">will do</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:5rem;">
+                <table class="compare-table">
+                    <tr>
+                        <th style="width:20%;">时态 Tense</th>
+                        <th style="width:20%;">公式 Formula</th>
+                        <th style="width:30%;">用途 Usage</th>
+                        <th style="width:30%;">标志词 Signal Words</th>
+                    </tr>
+                    <tr class="color-present"><td style="color:#3b82f6;font-weight:600;">一般现在时</td><td>do / does</td><td>习惯、规律、真理</td><td>always, usually, often, every day</td></tr>
+                    <tr class="color-past"><td style="color:#f59e0b;font-weight:600;">一般过去时</td><td>did</td><td>过去发生的事</td><td>yesterday, last week, ago</td></tr>
+                    <tr class="color-future"><td style="color:#10b981;font-weight:600;">一般将来时</td><td>will do / be going to</td><td>将来的动作/计划</td><td>tomorrow, next week, soon</td></tr>
+                    <tr class="color-progressive"><td style="color:#06b6d4;font-weight:600;">现在进行时</td><td>is/am/are + doing</td><td>此刻正在做</td><td>now, at the moment, look!</td></tr>
+                    <tr><td style="color:#f97316;font-weight:600;">过去进行时</td><td>was/were + doing</td><td>过去某刻正在做</td><td>at that time, this time yesterday</td></tr>
+                    <tr><td style="color:#a78bfa;font-weight:600;">将来进行时</td><td>will be + doing</td><td>将来某时正在做</td><td>at this time tomorrow</td></tr>
+                    <tr class="color-perfect"><td style="color:#ec4899;font-weight:600;">现在完成时</td><td>have/has + done</td><td>过去→现在有影响</td><td>already, just, since, for</td></tr>
+                    <tr><td style="color:#fb7185;font-weight:600;">过去完成时</td><td>had + done</td><td>"过去的过去"</td><td>by + 过去时间, before</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 6: SIMPLE PRESENT ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(59,130,246,0.15);color:#60a5fa;border-color:rgba(59,130,246,0.3);">Tense 1</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#60a5fa,#3b82f6);-webkit-background-clip:text;">Simple Present 一般现在时</h2>
+            <p class="slide-subtitle">描述"恒定不变的状态"—— 就像 Default State 默认态</p>
+
+            <div class="grid-2">
+                <div>
+                    <div class="tense-box color-present">
+                        <div class="tense-name">📐 公式 Formula</div>
+                        <div class="tense-formula-inline">主语 + do / does</div>
+                        <div class="tense-formula-inline" style="margin-left:0.5rem;">主语 + is / am / are</div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:1rem;">
+                        <div class="card-title">用法一：现在的状态/特征</div>
+                        <div class="tense-example">
+                            <em>I am</em> a student. <span style="color:var(--text-muted);">我是学生。</span>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-bottom:1rem;">
+                        <div class="card-title">用法二：习惯性动作</div>
+                        <div class="tense-example">
+                            He <em>always helps</em> others. <span style="color:var(--text-muted);">他总是帮助别人。</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">用法三：客观真理</div>
+                        <div class="tense-example">
+                            The sun <em>rises</em> from the east. <span style="color:var(--text-muted);">太阳从东方升起。</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center;">
+                        <div class="card-title"><span class="emoji">🏷️</span> Signal Words 标志词</div>
+                        <div style="margin-top:0.5rem;">
+                            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:0.5rem;">① 频度副词：</p>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">always</span>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">usually</span>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">often</span>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">sometimes</span>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">never</span>
+                        </div>
+                        <div style="margin-top:1rem;">
+                            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:0.5rem;">② 频率短语：</p>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">every day</span>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">twice a week</span>
+                            <span class="signal-tag" style="--tense-color:#3b82f6;">once a month</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="tip-box" style="margin-top:0;">
+                            <span class="emoji">🎨</span> <strong>设计师联想：</strong><br>
+                            一般现在时 = <strong>组件的 Default / Idle State</strong><br>
+                            不需要任何触发，它"永远就是这样"。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 7: SIMPLE PAST ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(245,158,11,0.15);color:#fbbf24;border-color:rgba(245,158,11,0.3);">Tense 2</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;">Simple Past 一般过去时</h2>
+            <p class="slide-subtitle">描述"已经结束的事件"—— 就像 Completed / Dismissed State</p>
+
+            <div class="grid-2">
+                <div>
+                    <div class="tense-box color-past">
+                        <div class="tense-name">📐 公式</div>
+                        <div class="tense-formula-inline">主语 + did (动词过去式)</div>
+                        <div class="tense-formula-inline" style="margin-left:0.5rem;">主语 + was / were</div>
+                    </div>
+                    <div class="card" style="margin-bottom:1rem;">
+                        <div class="card-title">用法一：过去具体时间的动作</div>
+                        <div class="tense-example">I <em>went</em> to the park yesterday. <span style="color:var(--text-muted);">我昨天去了公园。</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">用法二：过去的习惯性动作</div>
+                        <div class="tense-example">When I was a boy, I often <em>swam</em> in that river. <span style="color:var(--text-muted);">小时候我经常在那条河里游泳。</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center;">
+                        <div class="card-title"><span class="emoji">🏷️</span> Signal Words 标志词</div>
+                        <div style="margin-top:0.5rem;">
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">yesterday</span>
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">last year</span>
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">last month</span>
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">... ago</span>
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">the day before yesterday</span>
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">in 2020</span>
+                            <span class="signal-tag" style="--tense-color:#f59e0b;">yesterday morning</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="tip-box" style="margin-top:0;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:#fcd34d;">
+                            <span class="emoji">🎨</span> <strong>设计师联想：</strong><br>
+                            一般过去时 = <strong>Toast 消息 / Notification 已消失</strong><br>
+                            事件已经发生并结束，只留下记录。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 8: SIMPLE FUTURE ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(16,185,129,0.15);color:#34d399;border-color:rgba(16,185,129,0.3);">Tense 3</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#34d399,#10b981);-webkit-background-clip:text;">Simple Future 一般将来时</h2>
+            <p class="slide-subtitle">描述"即将触发的事件"—— 就像 Pending / Scheduled State</p>
+
+            <div class="grid-2">
+                <div>
+                    <div class="tense-box color-future">
+                        <div class="tense-name">📐 公式</div>
+                        <div class="tense-formula-inline">主语 + will + do</div>
+                        <div class="tense-formula-inline" style="margin-left:0.5rem;">主语 + be going to + do</div>
+                    </div>
+                    <div class="card" style="margin-bottom:1rem;">
+                        <div class="card-title">用法一：将来的动作/状态</div>
+                        <div class="tense-example">I <em>will be</em> ten years old next year. <span style="color:var(--text-muted);">明年我就十岁了。</span></div>
+                    </div>
+                    <div class="card" style="margin-bottom:1rem;">
+                        <div class="card-title">用法二：计划打算做某事</div>
+                        <div class="tense-example">I <em>am going to do</em> my homework tomorrow. <span style="color:var(--text-muted);">我打算明天写作业。</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">用法三：根据迹象推测</div>
+                        <div class="tense-example">Look at the dark clouds. It <em>is going to</em> rain. <span style="color:var(--text-muted);">看那乌云，要下雨了。</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center;">
+                        <div class="card-title"><span class="emoji">🏷️</span> Signal Words 标志词</div>
+                        <div style="margin-top:0.5rem;">
+                            <span class="signal-tag" style="--tense-color:#10b981;">tomorrow</span>
+                            <span class="signal-tag" style="--tense-color:#10b981;">next week</span>
+                            <span class="signal-tag" style="--tense-color:#10b981;">next month</span>
+                            <span class="signal-tag" style="--tense-color:#10b981;">next year</span>
+                            <span class="signal-tag" style="--tense-color:#10b981;">the day after tomorrow</span>
+                            <span class="signal-tag" style="--tense-color:#10b981;">soon</span>
+                            <span class="signal-tag" style="--tense-color:#10b981;">in the future</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="tip-box" style="margin-top:0;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2);color:#6ee7b7;">
+                            <span class="emoji">🎨</span> <strong>设计师联想：</strong><br>
+                            一般将来时 = <strong>Scheduled Task / 定时器</strong><br>
+                            事件尚未发生，但已经被安排在时间线上。<br><br>
+                            <strong>will</strong> = 临时决定（用户点击后触发）<br>
+                            <strong>be going to</strong> = 预设计划（自动定时触发）
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 9: PRESENT & PAST PROGRESSIVE ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(6,182,212,0.15);color:#22d3ee;border-color:rgba(6,182,212,0.3);">Tenses 4 & 5</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#22d3ee,#06b6d4);-webkit-background-clip:text;">Progressive Tenses 进行时</h2>
+            <p class="slide-subtitle">描述"正在加载中"—— Loading / In-Progress State</p>
+
+            <div class="grid-2">
+                <!-- Present Progressive -->
+                <div class="card">
+                    <div class="card-title" style="color:#22d3ee;font-size:1.2rem;">
+                        现在进行时 <span class="badge" style="background:rgba(6,182,212,0.2);color:#67e8f9;">Present</span>
+                    </div>
+                    <div class="tense-formula-inline" style="margin-bottom:0.8rem;">is / am / are + doing</div>
+                    <div style="margin-bottom:0.8rem;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem;"><strong>用法一：</strong>此时此刻正在做</p>
+                        <div class="tense-example">He <em>is listening</em> to the music now.</div>
+                    </div>
+                    <div style="margin-bottom:0.8rem;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem;"><strong>用法二：</strong>近期一直在做（不一定此刻）</p>
+                        <div class="tense-example">I <em>am studying</em> computer science this weekend.</div>
+                    </div>
+                    <div class="divider"></div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">标志词：</p>
+                    <span class="signal-tag" style="--tense-color:#06b6d4;">now</span>
+                    <span class="signal-tag" style="--tense-color:#06b6d4;">these days</span>
+                    <span class="signal-tag" style="--tense-color:#06b6d4;">at the moment</span>
+                    <span class="signal-tag" style="--tense-color:#06b6d4;">Look!</span>
+                    <span class="signal-tag" style="--tense-color:#06b6d4;">Listen!</span>
+                </div>
+
+                <!-- Past Progressive -->
+                <div class="card">
+                    <div class="card-title" style="color:#fb923c;font-size:1.2rem;">
+                        过去进行时 <span class="badge" style="background:rgba(249,115,22,0.2);color:#fdba74;">Past</span>
+                    </div>
+                    <div class="tense-formula-inline" style="margin-bottom:0.8rem;">was / were + doing</div>
+                    <div style="margin-bottom:0.8rem;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem;"><strong>用法一：</strong>过去某时正在做</p>
+                        <div class="tense-example">Tom <em>was listening</em> to music 10 minutes ago.</div>
+                    </div>
+                    <div style="margin-bottom:0.8rem;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem;"><strong>用法二：</strong>过去某段时间内一直在做</p>
+                        <div class="tense-example">I <em>was travelling</em> in Shanghai last summer vacation.</div>
+                    </div>
+                    <div class="divider"></div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">标志词：</p>
+                    <span class="signal-tag" style="--tense-color:#f97316;">at that time</span>
+                    <span class="signal-tag" style="--tense-color:#f97316;">this time yesterday</span>
+                    <span class="signal-tag" style="--tense-color:#f97316;">the whole morning</span>
+                    <span class="signal-tag" style="--tense-color:#f97316;">last night</span>
+                </div>
+            </div>
+
+            <div class="tip-box" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.2);color:#67e8f9;margin-top:1rem;">
+                <span class="emoji">🎨</span> <strong>设计师联想：</strong>进行时 = <strong>Loading Spinner / Progress Bar</strong> — 动作正在执行，还没结束！区别在于：现在进行时 = 当前的加载动画 | 过去进行时 = 回放历史中的加载动画
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 10: FUTURE PROGRESSIVE ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(139,92,246,0.15);color:#a78bfa;border-color:rgba(139,92,246,0.3);">Tense 6</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;">Future Progressive 将来进行时</h2>
+            <p class="slide-subtitle">描述"未来某刻正在加载"—— Scheduled Loading State</p>
+
+            <div class="grid-2">
+                <div>
+                    <div class="tense-box" style="--tense-color:#8b5cf6;--tense-bg:rgba(139,92,246,0.12);">
+                        <div class="tense-name">📐 公式</div>
+                        <div class="tense-formula-inline">主语 + will be + doing</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">用法：将来某时正在发生的动作</div>
+                        <div class="tense-example" style="font-size:1.05rem;margin-top:0.5rem;">
+                            I <em>will be doing</em> my homework at 9:00 a.m. tomorrow.
+                        </div>
+                        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem;">明天上午9点我将在做作业。</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center;">
+                        <div class="card-title"><span class="emoji">🏷️</span> Signal Words</div>
+                        <div style="margin-top:0.5rem;">
+                            <span class="signal-tag" style="--tense-color:#8b5cf6;">at + 具体时间 + 将来时间</span>
+                            <span class="signal-tag" style="--tense-color:#8b5cf6;">at this/that time + 将来时间</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="tip-box" style="margin-top:0;background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2);color:#c4b5fd;">
+                            <span class="emoji">🎨</span> <strong>设计师联想：</strong><br>
+                            将来进行时 = <strong>定时动画预览</strong><br>
+                            "明天下午3点的时候，这个过渡动画将正在播放中。"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 11: PERFECT TENSES ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(236,72,153,0.15);color:#f472b6;border-color:rgba(236,72,153,0.3);">Tenses 7 & 8</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#f472b6,#ec4899);-webkit-background-clip:text;">Perfect Tenses 完成时</h2>
+            <p class="slide-subtitle">描述"动作完成后留下的影响"—— Success / Done with Side Effects</p>
+
+            <div class="grid-2">
+                <!-- Present Perfect -->
+                <div class="card">
+                    <div class="card-title" style="color:#f472b6;font-size:1.2rem;">
+                        现在完成时 <span class="badge" style="background:rgba(236,72,153,0.2);color:#fbcfe8;">Present Perfect</span>
+                    </div>
+                    <div class="tense-formula-inline" style="margin-bottom:0.8rem;">have / has + done (过去分词)</div>
+                    <div style="margin-bottom:0.8rem;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem;"><strong>核心概念：</strong>过去的动作对现在有影响，或持续到现在</p>
+                        <div class="tense-example">I <em>have already finished</em> my homework, so I can watch TV.</div>
+                        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.3rem;">我已经完成了作业，所以可以看电视了。</p>
+                    </div>
+                    <div class="divider"></div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">标志词：</p>
+                    <span class="signal-tag" style="--tense-color:#ec4899;">recently</span>
+                    <span class="signal-tag" style="--tense-color:#ec4899;">already</span>
+                    <span class="signal-tag" style="--tense-color:#ec4899;">just</span>
+                    <span class="signal-tag" style="--tense-color:#ec4899;">since + 过去时间点</span>
+                    <span class="signal-tag" style="--tense-color:#ec4899;">for + 一段时间</span>
+                    <span class="signal-tag" style="--tense-color:#ec4899;">yet</span>
+                </div>
+
+                <!-- Past Perfect -->
+                <div class="card">
+                    <div class="card-title" style="color:#fb7185;font-size:1.2rem;">
+                        过去完成时 <span class="badge" style="background:rgba(251,113,133,0.2);color:#fda4af;">Past Perfect</span>
+                    </div>
+                    <div class="tense-formula-inline" style="margin-bottom:0.8rem;">had + done (过去分词)</div>
+                    <div style="margin-bottom:0.8rem;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem;"><strong>核心概念：</strong>"过去的过去"，在过去某个时间之前已完成</p>
+                        <div class="tense-example">I <em>had done</em> my homework before my mom came back home.</div>
+                        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.3rem;">妈妈回家之前我已经写完了作业。</p>
+                    </div>
+                    <div class="divider"></div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">标志词：</p>
+                    <span class="signal-tag" style="--tense-color:#fb7185;">by + 过去时间点</span>
+                    <span class="signal-tag" style="--tense-color:#fb7185;">by the end of + 过去</span>
+                    <span class="signal-tag" style="--tense-color:#fb7185;">before + 过去事件</span>
+                </div>
+            </div>
+
+            <div class="tip-box" style="background:rgba(236,72,153,0.08);border-color:rgba(236,72,153,0.2);color:#fbcfe8;margin-top:1rem;">
+                <span class="emoji">🎨</span> <strong>设计师联想：</strong>完成时 = <strong>API Response Success + Side Effect</strong><br>
+                请求已完成，但它的"副作用"（比如 UI 更新、缓存刷新）仍然影响着当前界面。<br>
+                现在完成时 = "请求刚完成，UI 正在反映结果" | 过去完成时 = "在另一个请求发出之前，这个请求就已经完成了"
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 12: INTERACTIVE PRACTICE ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(16,185,129,0.15);color:#34d399;border-color:rgba(16,185,129,0.3);">Workshop</span>
+            <h2 class="slide-title">Tense Detective 时态侦探</h2>
+            <p class="slide-subtitle">根据标志词和语境，判断应该用哪个时态！点击揭晓答案</p>
+
+            <div class="workshop-item" id="ws1">
+                <span class="ws-num">01</span>
+                <div class="ws-question">She ___ (go) to school <strong style="color:#3b82f6;">every day</strong>.</div>
+                <button class="btn-reveal" onclick="revealAnswer('ws1')">Reveal</button>
+                <div class="answer-box"><span style="color:#3b82f6;">goes</span> — 一般现在时 (every day)</div>
+            </div>
+            <div class="workshop-item" id="ws2">
+                <span class="ws-num">02</span>
+                <div class="ws-question">I ___ (visit) my grandma <strong style="color:#f59e0b;">last weekend</strong>.</div>
+                <button class="btn-reveal" onclick="revealAnswer('ws2')">Reveal</button>
+                <div class="answer-box"><span style="color:#f59e0b;">visited</span> — 一般过去时 (last weekend)</div>
+            </div>
+            <div class="workshop-item" id="ws3">
+                <span class="ws-num">03</span>
+                <div class="ws-question">Look! The children ___ (play) in the park <strong style="color:#06b6d4;">now</strong>.</div>
+                <button class="btn-reveal" onclick="revealAnswer('ws3')">Reveal</button>
+                <div class="answer-box"><span style="color:#06b6d4;">are playing</span> — 现在进行时 (Look! / now)</div>
+            </div>
+            <div class="workshop-item" id="ws4">
+                <span class="ws-num">04</span>
+                <div class="ws-question">We ___ (finish) the project <strong style="color:#10b981;">tomorrow</strong>.</div>
+                <button class="btn-reveal" onclick="revealAnswer('ws4')">Reveal</button>
+                <div class="answer-box"><span style="color:#10b981;">will finish</span> — 一般将来时 (tomorrow)</div>
+            </div>
+            <div class="workshop-item" id="ws5">
+                <span class="ws-num">05</span>
+                <div class="ws-question">He ___ (already / read) this book. He can tell you the story.</div>
+                <button class="btn-reveal" onclick="revealAnswer('ws5')">Reveal</button>
+                <div class="answer-box"><span style="color:#ec4899;">has already read</span> — 现在完成时 (already)</div>
+            </div>
+            <div class="workshop-item" id="ws6">
+                <span class="ws-num">06</span>
+                <div class="ws-question">They ___ (watch) TV when I arrived <strong style="color:#f97316;">at that time</strong>.</div>
+                <button class="btn-reveal" onclick="revealAnswer('ws6')">Reveal</button>
+                <div class="answer-box"><span style="color:#f97316;">were watching</span> — 过去进行时 (at that time)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 13: SENTENCE PATTERN PRACTICE ==================== -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag">Workshop 2</span>
+            <h2 class="slide-title">Pattern Spotter 句型识别</h2>
+            <p class="slide-subtitle">判断下列句子属于哪种基本句型？点击揭晓</p>
+
+            <div class="workshop-item" id="wp1">
+                <span class="ws-num">01</span>
+                <div class="ws-question">The baby <strong>sleeps</strong>.</div>
+                <button class="btn-reveal" onclick="revealAnswer('wp1')">Reveal</button>
+                <div class="answer-box" style="color:#3b82f6;">S + V（主 + 谓）</div>
+            </div>
+            <div class="workshop-item" id="wp2">
+                <span class="ws-num">02</span>
+                <div class="ws-question">She <strong>gave</strong> me a gift.</div>
+                <button class="btn-reveal" onclick="revealAnswer('wp2')">Reveal</button>
+                <div class="answer-box" style="color:#f59e0b;">S + V + O + O（主+谓+间宾+直宾）</div>
+            </div>
+            <div class="workshop-item" id="wp3">
+                <span class="ws-num">03</span>
+                <div class="ws-question">The interface <strong>looks</strong> beautiful.</div>
+                <button class="btn-reveal" onclick="revealAnswer('wp3')">Reveal</button>
+                <div class="answer-box" style="color:#10b981;">S + V + C（主+系+表）</div>
+            </div>
+            <div class="workshop-item" id="wp4">
+                <span class="ws-num">04</span>
+                <div class="ws-question">The update <strong>made</strong> the app faster.</div>
+                <button class="btn-reveal" onclick="revealAnswer('wp4')">Reveal</button>
+                <div class="answer-box" style="color:#8b5cf6;">S + V + O + C（主+谓+宾+补）</div>
+            </div>
+            <div class="workshop-item" id="wp5">
+                <span class="ws-num">05</span>
+                <div class="ws-question">I <strong>enjoy</strong> designing interfaces.</div>
+                <button class="btn-reveal" onclick="revealAnswer('wp5')">Reveal</button>
+                <div class="answer-box" style="color:#ec4899;">S + V + O（主+谓+宾）</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE 14: SUMMARY ==================== -->
+    <div class="slide">
+        <div class="slide-content" style="text-align:center;">
+            <span class="slide-tag" style="background:rgba(139,92,246,0.15);color:#a78bfa;border-color:rgba(139,92,246,0.3);">Summary</span>
+            <h2 class="slide-title">Lesson 3 Recap 本课总结</h2>
+            <p class="slide-subtitle">今天我们掌握了英语句子的"设计蓝图"</p>
+
+            <div class="grid-3" style="text-align:left;margin-bottom:2rem;">
+                <div class="card" style="border-top:3px solid #3b82f6;">
+                    <div class="card-title" style="color:#60a5fa;">🧩 词类 10 种</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">名动形副代，冠介连数叹</p>
+                </div>
+                <div class="card" style="border-top:3px solid #8b5cf6;">
+                    <div class="card-title" style="color:#a78bfa;">📐 句型 5 种</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">SV · SVO · SVC · SVOO · SVOC</p>
+                </div>
+                <div class="card" style="border-top:3px solid #ec4899;">
+                    <div class="card-title" style="color:#f472b6;">⏰ 时态 8 种</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">看标志词 → 选时态 → 变动词形式</p>
+                </div>
+            </div>
+
+            <div class="metaphor-box" style="text-align:left;">
+                <p><span class="emoji">🎯</span> <strong>记忆公式：</strong></p><br>
+                <p style="font-size:1.2rem;text-align:center;font-family:'Montserrat',sans-serif;letter-spacing:1px;">
+                    <span class="highlight">句型</span> (Layout) +
+                    <span class="highlight-pink">时态</span> (Timeline) +
+                    <span class="highlight-green">标志词</span> (Trigger)
+                    = <span class="highlight-cyan">完美英语句子</span> ✨
+                </p>
+            </div>
+
+            <div class="quiz-link-box">
+                <p style="font-size:1.1rem;margin-bottom:0.8rem;color:var(--text-muted);">📝 准备好检验学习成果了吗？</p>
+                <a href="Lesson3_Quiz.html" style="font-size:1.5rem;">🚀 开始课堂测验 →</a>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.3);margin-top:0.5rem;">测验结果会自动提交，老师可以在线打分</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Navigation Controls -->
+<div class="controls">
+    <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)" disabled>◀ Prev</button>
+    <div class="progress-dots" id="dotsContainer"></div>
+    <span class="slide-counter" id="slideCounter">1 / 14</span>
+    <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">Next ▶</button>
+</div>
+
+<div class="hint">⌨️ ← → Arrow Keys to Navigate</div>
+
+<script>
+    // ===== Floating Particles =====
+    (function createParticles() {
+        const container = document.getElementById('particles');
+        const colors = ['#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4', '#10b981'];
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 4 + 2;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            container.appendChild(p);
+        }
+    })();
+
+    // ===== Slide Navigation =====
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const dotsContainer = document.getElementById('dotsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+
+    // Set total slides display
+    document.getElementById('totalSlides').textContent = totalSlides;
+
+    // Create dots
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+    const dots = document.querySelectorAll('.dot');
+
+    function updateNav() {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === currentSlide);
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+        slideCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+    }
+
+    function changeSlide(dir) {
+        currentSlide = Math.max(0, Math.min(totalSlides - 1, currentSlide + dir));
+        updateNav();
+    }
+
+    function goToSlide(index) {
+        currentSlide = index;
+        updateNav();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+    });
+
+    // ===== Workshop Reveal =====
+    function revealAnswer(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('show-answer');
+    }
+</script>
+</body>
+</html>
