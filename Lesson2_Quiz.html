@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 Quiz · 第二课测验 — Word Formation & Morphology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ====== RESET & BASE ====== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050811;--card:rgba(17,24,39,.7);--card-border:rgba(255,255,255,.08);
+  --primary:#3b82f6;--secondary:#8b5cf6;--success:#10b981;--warning:#f59e0b;--pink:#ec4899;--danger:#ef4444;
+  --text:#e2e8f0;--text-dim:#94a3b8;--text-bright:#f8fafc;
+  --radius:24px;--radius-sm:14px;--blur:20px;
+  --font-body:'Inter',system-ui,sans-serif;--font-heading:'Montserrat',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);color:var(--text);background:var(--bg);
+  min-height:100vh;overflow-x:hidden;line-height:1.6;
+}
+/* ====== ANIMATED BACKGROUND ====== */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 600px 400px at 15% 20%, rgba(59,130,246,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 85% 80%, rgba(139,92,246,.10) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 50%, rgba(236,72,153,.06) 0%, transparent 70%),
+    var(--bg);
+}
+.floating-orb{
+  position:fixed;border-radius:50%;filter:blur(80px);opacity:.18;pointer-events:none;z-index:-1;
+  animation:orbFloat 20s ease-in-out infinite alternate;
+}
+.orb-1{width:400px;height:400px;background:var(--primary);top:-100px;left:-100px;animation-duration:25s}
+.orb-2{width:350px;height:350px;background:var(--secondary);bottom:-80px;right:-80px;animation-duration:30s;animation-delay:-5s}
+.orb-3{width:250px;height:250px;background:var(--pink);top:40%;left:60%;animation-duration:22s;animation-delay:-10s}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-40px) scale(1.1)}
+  66%{transform:translate(-20px,30px) scale(.95)}
+  100%{transform:translate(10px,-20px) scale(1.05)}
+}
+/* ====== LAYOUT ====== */
+.container{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+/* ====== GLASS CARD ====== */
+.glass{
+  background:var(--card);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:32px;margin-bottom:24px;
+  transition:transform .3s,box-shadow .3s;
+}
+.glass:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(59,130,246,.08)}
+.glass-sm{border-radius:var(--radius-sm);padding:20px 24px}
+/* ====== TYPOGRAPHY ====== */
+h1,h2,h3{font-family:var(--font-heading);color:var(--text-bright);letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
+h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;margin-bottom:16px}
+h3{font-size:1.1rem;font-weight:600;margin-bottom:10px}
+.subtitle{color:var(--text-dim);font-size:.95rem;margin-top:6px}
+.cn{color:var(--text-dim);font-size:.88rem;display:block;margin-top:4px}
+.section-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;font-family:var(--font-heading);font-weight:700;font-size:.82rem;
+  padding:6px 16px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em;
+}
+/* ====== PROGRESS BAR ====== */
+.progress-wrap{
+  position:sticky;top:0;z-index:100;padding:14px 0 10px;
+  background:rgba(5,8,17,.85);backdrop-filter:blur(12px);
+}
+.progress-bar-outer{
+  width:100%;height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;
+}
+.progress-bar-inner{
+  height:100%;width:0%;border-radius:100px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary),var(--pink));
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.82rem;color:var(--text-dim)}
+.timer{display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.timer svg{width:14px;height:14px}
+/* ====== FORM ELEMENTS ====== */
+.input-field{
+  width:100%;padding:14px 18px;font-size:1rem;font-family:var(--font-body);color:var(--text-bright);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);
+  outline:none;transition:border-color .3s,box-shadow .3s;
+}
+.input-field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.input-field::placeholder{color:var(--text-dim)}
+textarea.input-field{resize:vertical;min-height:60px}
+/* ====== RADIO / OPTION CARDS ====== */
+.options-grid{display:grid;gap:10px;margin-top:12px}
+.option-card{
+  position:relative;cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  transition:all .25s;
+}
+.option-card:hover{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.2)}
+.option-card input[type="radio"]{display:none}
+.option-card .radio-dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s;
+}
+.option-card .radio-dot::after{
+  content:'';width:10px;height:10px;border-radius:50%;background:var(--primary);
+  transform:scale(0);transition:transform .25s cubic-bezier(.4,0,.2,1);
+}
+.option-card input[type="radio"]:checked ~ .radio-dot{border-color:var(--primary)}
+.option-card input[type="radio"]:checked ~ .radio-dot::after{transform:scale(1)}
+.option-card input[type="radio"]:checked ~ .option-text{color:var(--text-bright)}
+.option-text{font-size:.95rem;color:var(--text-dim);transition:color .25s}
+/* Result states */
+.option-card.correct-answer{border-color:var(--success);background:rgba(16,185,129,.08)}
+.option-card.wrong-answer{border-color:var(--danger);background:rgba(239,68,68,.08)}
+.option-card.correct-answer .radio-dot{border-color:var(--success)}
+.option-card.correct-answer .radio-dot::after{background:var(--success);transform:scale(1)}
+.input-correct{border-color:var(--success)!important;box-shadow:0 0 0 3px rgba(16,185,129,.15)!important}
+.input-wrong{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(239,68,68,.15)!important}
+/* ====== BUTTONS ====== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 32px;font-family:var(--font-heading);font-weight:700;font-size:.95rem;
+  border:none;border-radius:var(--radius-sm);cursor:pointer;
+  transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;opacity:0;
+  background:linear-gradient(rgba(255,255,255,.1),transparent);
+  transition:opacity .3s;
+}
+.btn:hover::after{opacity:1}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);
+}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(59,130,246,.4);transform:translateY(-1px)}
+.btn-success{
+  background:linear-gradient(135deg,var(--success),#059669);color:#fff;
+  box-shadow:0 4px 20px rgba(16,185,129,.3);
+}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid rgba(255,255,255,.12);
+}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{padding:10px 20px;font-size:.85rem;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+/* ====== QUESTION CARD ====== */
+.question-card{margin-bottom:20px}
+.q-number{
+  font-family:var(--font-heading);font-weight:800;font-size:.78rem;
+  color:var(--primary);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;
+}
+.q-text{font-size:1.05rem;color:var(--text-bright);line-height:1.7;margin-bottom:4px}
+.q-sentence{
+  font-size:1.1rem;color:var(--warning);font-style:italic;
+  padding:12px 18px;background:rgba(245,158,11,.05);border-left:3px solid var(--warning);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:10px 0;
+}
+.q-hint{font-size:.82rem;color:var(--text-dim);margin-top:6px}
+/* ====== WORD DISPLAY ====== */
+.word-highlight{
+  display:inline-block;padding:4px 14px;border-radius:8px;font-weight:700;font-size:1.15rem;
+  background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.12));
+  border:1px solid rgba(59,130,246,.2);color:var(--primary);
+  margin:8px 4px;letter-spacing:.02em;
+}
+.word-arrow{
+  display:inline-block;color:var(--pink);font-size:1.3rem;margin:0 8px;
+  animation:arrowPulse 1.5s ease-in-out infinite;vertical-align:middle;
+}
+@keyframes arrowPulse{0%,100%{opacity:.5;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
+.suffix-tag{
+  display:inline-block;padding:3px 12px;border-radius:8px;font-weight:700;font-size:.85rem;
+  background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2);color:var(--pink);
+  margin:4px 2px;
+}
+/* ====== RESULTS ====== */
+.score-ring{
+  width:180px;height:180px;margin:0 auto 24px;position:relative;
+}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.score-ring .bg{stroke:rgba(255,255,255,.06)}
+.score-ring .fg{stroke:url(#scoreGrad);stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)}
+.score-value{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.score-value .big{font-family:var(--font-heading);font-size:2.8rem;font-weight:800;color:var(--text-bright)}
+.score-value .label{font-size:.85rem;color:var(--text-dim)}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}
+.result-stat{text-align:center;padding:16px;border-radius:var(--radius-sm);background:rgba(255,255,255,.03)}
+.result-stat .num{font-family:var(--font-heading);font-size:1.6rem;font-weight:800}
+.result-stat .lbl{font-size:.78rem;color:var(--text-dim);margin-top:2px}
+.stat-correct .num{color:var(--success)}
+.stat-wrong .num{color:var(--danger)}
+.stat-time .num{color:var(--warning)}
+.stat-pct .num{color:var(--primary)}
+/* answer review */
+.review-item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.review-item:last-child{border-bottom:none}
+.review-q{font-size:.92rem;color:var(--text-dim)}
+.review-status{font-size:.82rem;font-weight:600;margin-top:4px}
+.review-status.correct{color:var(--success)}
+.review-status.wrong{color:var(--danger)}
+.review-answers{font-size:.85rem;margin-top:4px;color:var(--text-dim)}
+.review-answers span{color:var(--text-bright)}
+.review-explanation{
+  font-size:.82rem;color:var(--text-dim);margin-top:8px;
+  padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02);
+  border-left:3px solid var(--secondary);
+}
+/* ====== SETTINGS PANEL ====== */
+.settings-toggle{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--card);backdrop-filter:blur(var(--blur));
+  border:1px solid var(--card-border);color:var(--text-dim);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+}
+.settings-toggle:hover{color:var(--primary);border-color:var(--primary);transform:rotate(60deg)}
+.settings-toggle svg{width:22px;height:22px}
+.settings-overlay{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;
+}
+.settings-overlay.open{display:flex;opacity:1}
+.settings-panel{
+  width:90%;max-width:480px;max-height:85vh;overflow-y:auto;
+  background:rgba(17,24,39,.95);backdrop-filter:blur(30px);
+  border:1px solid var(--card-border);border-radius:var(--radius);padding:32px;
+  transform:scale(.95);transition:transform .3s;
+}
+.settings-overlay.open .settings-panel{transform:scale(1)}
+.settings-panel h2{margin-bottom:20px}
+.setting-group{margin-bottom:18px}
+.setting-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text-dim);margin-bottom:6px}
+/* ====== TEACHER PANEL ====== */
+.teacher-overlay{
+  position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto;
+}
+.teacher-overlay.open{display:flex}
+.teacher-panel{
+  width:100%;max-width:900px;
+  background:rgba(17,24,39,.97);backdrop-filter:blur(30px);
+  border:1px solid var(--card-border);border-radius:var(--radius);padding:32px;
+}
+.teacher-panel h2{display:flex;align-items:center;gap:10px}
+.teacher-close{
+  margin-left:auto;background:none;border:none;color:var(--text-dim);cursor:pointer;
+  font-size:1.5rem;line-height:1;transition:color .2s;
+}
+.teacher-close:hover{color:var(--danger)}
+.issue-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius-sm);padding:18px;margin-bottom:14px;
+  transition:border-color .3s;
+}
+.issue-card:hover{border-color:rgba(59,130,246,.2)}
+.issue-title{font-weight:600;color:var(--text-bright);font-size:.95rem}
+.issue-meta{font-size:.78rem;color:var(--text-dim);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
+.issue-label{
+  display:inline-block;padding:2px 10px;border-radius:100px;font-size:.72rem;font-weight:600;
+  background:rgba(59,130,246,.15);color:var(--primary);
+}
+.issue-body-preview{font-size:.85rem;color:var(--text-dim);margin-top:10px;max-height:200px;overflow-y:auto;white-space:pre-wrap}
+.issue-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+/* ====== SCREEN VISIBILITY ====== */
+.screen{display:none;animation:fadeUp .5s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+/* ====== TOAST ====== */
+.toast-container{position:fixed;top:20px;right:20px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.toast{
+  padding:14px 22px;border-radius:var(--radius-sm);font-size:.9rem;font-weight:500;
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);
+  animation:toastIn .4s ease;min-width:280px;display:flex;align-items:center;gap:10px;
+}
+.toast-success{background:rgba(16,185,129,.15);color:var(--success);border-color:rgba(16,185,129,.2)}
+.toast-error{background:rgba(239,68,68,.15);color:var(--danger);border-color:rgba(239,68,68,.2)}
+.toast-info{background:rgba(59,130,246,.15);color:var(--primary);border-color:rgba(59,130,246,.2)}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+/* ====== SCROLLBAR ====== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:100px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+/* ====== RESPONSIVE ====== */
+@media(max-width:600px){
+  .glass{padding:22px 18px}
+  .container{padding:14px 10px 40px}
+  h1{font-size:1.4rem}
+  .score-ring{width:140px;height:140px}
+  .score-value .big{font-size:2.2rem}
+  .result-grid{grid-template-columns:repeat(2,1fr)}
+  .word-highlight{font-size:1rem;padding:3px 10px}
+}
+/* ====== MISC ====== */
+.fade-in{animation:fadeUp .5s ease}
+.text-center{text-align:center}
+.mt-12{margin-top:12px}.mt-20{margin-top:20px}.mt-8{margin-top:8px}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.gap-12{gap:12px}
+.hidden{display:none!important}
+.divider{height:1px;background:rgba(255,255,255,.06);margin:24px 0}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.emoji{font-size:1.2em;margin-right:4px}
+.tag{display:inline-block;padding:3px 10px;border-radius:8px;font-size:.75rem;font-weight:600}
+.tag-blue{background:rgba(59,130,246,.12);color:var(--primary)}
+.tag-purple{background:rgba(139,92,246,.12);color:var(--secondary)}
+.tag-green{background:rgba(16,185,129,.12);color:var(--success)}
+.tag-yellow{background:rgba(245,158,11,.12);color:var(--warning)}
+.tag-pink{background:rgba(236,72,153,.12);color:var(--pink)}
+
+/* Loading spinner */
+.spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Welcome screen illustration */
+.welcome-hero{text-align:center;padding:20px 0 10px}
+.welcome-hero .icon-wrap{
+  width:100px;height:100px;margin:0 auto 20px;border-radius:30px;
+  background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.15));
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+  border:1px solid rgba(255,255,255,.06);
+  animation:iconFloat 4s ease-in-out infinite;
+}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.welcome-info{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:20px 0;
+}
+.welcome-info-item{
+  text-align:center;padding:14px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+}
+.welcome-info-item .wi-num{font-family:var(--font-heading);font-size:1.4rem;font-weight:800;color:var(--primary)}
+.welcome-info-item .wi-label{font-size:.78rem;color:var(--text-dim);margin-top:2px}
+
+/* Suffix decoration pills in welcome */
+.suffix-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.suffix-pill{
+  padding:6px 16px;border-radius:100px;font-size:.82rem;font-weight:600;
+  border:1px solid rgba(255,255,255,.08);
+  animation:pillGlow 3s ease-in-out infinite;
+}
+.suffix-pill:nth-child(odd){animation-delay:-1.5s}
+.suffix-pill.pill-blue{background:rgba(59,130,246,.1);color:var(--primary);border-color:rgba(59,130,246,.2)}
+.suffix-pill.pill-purple{background:rgba(139,92,246,.1);color:var(--secondary);border-color:rgba(139,92,246,.2)}
+.suffix-pill.pill-pink{background:rgba(236,72,153,.1);color:var(--pink);border-color:rgba(236,72,153,.2)}
+.suffix-pill.pill-green{background:rgba(16,185,129,.1);color:var(--success);border-color:rgba(16,185,129,.2)}
+@keyframes pillGlow{0%,100%{opacity:.7}50%{opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- Floating Orbs -->
+<div class="floating-orb orb-1"></div>
+<div class="floating-orb orb-2"></div>
+<div class="floating-orb orb-3"></div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Settings Toggle -->
+<button class="settings-toggle" onclick="toggleSettings()" title="Settings 设置">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </svg>
+</button>
+
+<!-- Settings Overlay -->
+<div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this)toggleSettings()">
+  <div class="settings-panel">
+    <h2>⚙️ GitHub Settings · GitHub 设置</h2>
+    <p class="subtitle" style="margin-bottom:20px">Configure GitHub to save quiz results as Issues.<span class="cn">配置 GitHub 以将测验结果保存为 Issue。</span></p>
+    <div class="setting-group">
+      <label>Repository Owner 仓库所有者</label>
+      <input class="input-field" id="ghOwner" placeholder="e.g. your-username" autocomplete="off">
+    </div>
+    <div class="setting-group">
+      <label>Repository Name 仓库名称</label>
+      <input class="input-field" id="ghRepo" placeholder="e.g. english-quizzes" autocomplete="off">
+    </div>
+    <div class="setting-group">
+      <label>Personal Access Token 个人访问令牌</label>
+      <input class="input-field" id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+      <p class="q-hint" style="margin-top:6px">Token needs <code>repo</code> scope. 令牌需要 <code>repo</code> 权限。</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:24px">
+      <button class="btn btn-primary btn-sm" onclick="saveGitHubSettings()">💾 Save 保存</button>
+      <button class="btn btn-outline btn-sm" onclick="testGitHubConnection()">🔗 Test 测试</button>
+      <button class="btn btn-outline btn-sm" onclick="toggleSettings()">✕ Close 关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Teacher Panel Overlay -->
+<div class="teacher-overlay" id="teacherOverlay">
+  <div class="teacher-panel">
+    <h2>
+      🎓 Teacher Panel · 教师面板
+      <button class="teacher-close" onclick="closeTeacherPanel()">✕</button>
+    </h2>
+    <p class="subtitle mb-16">View and grade Lesson 2 quiz submissions. 查看和批改第二课测验提交。</p>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="fetchSubmissions()">🔄 Refresh 刷新</button>
+      <span class="tag tag-blue" id="issueCount">0 submissions</span>
+    </div>
+    <div id="teacherIssueList">
+      <p style="color:var(--text-dim);text-align:center;padding:40px 0">Click Refresh to load submissions.<span class="cn">点击刷新以加载提交内容。</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== WELCOME SCREEN ==================== -->
+  <div class="screen active" id="screenWelcome">
+    <div class="glass">
+      <div class="welcome-hero">
+        <div class="icon-wrap">🧩</div>
+        <h1>Lesson 2 Quiz<span class="cn">第二课 · 词性转换与构词法测验</span></h1>
+        <p class="subtitle" style="margin-top:10px">Word Formation & Morphology</p>
+        <p class="cn">学习词缀规律，掌握单词家族</p>
+      </div>
+
+      <div class="suffix-pills">
+        <span class="suffix-pill pill-blue">-er / -or / -ist</span>
+        <span class="suffix-pill pill-purple">-ment / -tion</span>
+        <span class="suffix-pill pill-pink">-ed / -ing</span>
+        <span class="suffix-pill pill-green">HMI · UI · Design</span>
+      </div>
+
+      <div class="welcome-info">
+        <div class="welcome-info-item">
+          <div class="wi-num">15</div>
+          <div class="wi-label">Questions 题目</div>
+        </div>
+        <div class="welcome-info-item">
+          <div class="wi-num">3</div>
+          <div class="wi-label">Sections 板块</div>
+        </div>
+        <div class="welcome-info-item">
+          <div class="wi-num">∞</div>
+          <div class="wi-label">Time 不限时</div>
+        </div>
+        <div class="welcome-info-item">
+          <div class="wi-num">100</div>
+          <div class="wi-label">Points 总分</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="max-width:380px;margin:0 auto">
+        <label style="font-size:.85rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:8px">
+          Your Name 你的名字 *
+        </label>
+        <input class="input-field" id="studentName" placeholder="陈欣然" value="陈欣然">
+        <button class="btn btn-primary btn-block mt-20" id="btnStart" onclick="startQuiz()">
+          🚀 Start Quiz · 开始测验
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUIZ SCREEN ==================== -->
+  <div class="screen" id="screenQuiz">
+    <!-- Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progressText">Question 1 / 15</span>
+        <div class="timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timerDisplay">00:00</span>
+        </div>
+      </div>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+    </div>
+
+    <!-- Quiz Content Container -->
+    <div id="quizContent"></div>
+
+    <!-- Navigation -->
+    <div style="display:flex;gap:12px;justify-content:space-between;margin-top:8px">
+      <button class="btn btn-outline" id="btnPrev" onclick="prevQuestion()" disabled>← Previous 上一题</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Next 下一题 →</button>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS SCREEN ==================== -->
+  <div class="screen" id="screenResults">
+    <div class="glass text-center">
+      <h2 style="margin-bottom:4px">🎉 Quiz Complete! · 测验完成！</h2>
+      <p class="subtitle mb-16" id="resultStudentName"></p>
+
+      <div class="score-ring">
+        <svg viewBox="0 0 180 180">
+          <defs><linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--primary)"/>
+            <stop offset="50%" stop-color="var(--secondary)"/>
+            <stop offset="100%" stop-color="var(--pink)"/>
+          </linearGradient></defs>
+          <circle class="bg" cx="90" cy="90" r="80"/>
+          <circle class="fg" id="scoreRing" cx="90" cy="90" r="80"/>
+        </svg>
+        <div class="score-value">
+          <div class="big" id="scoreNumber">0</div>
+          <div class="label">/ 15</div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-stat stat-correct"><div class="num" id="statCorrect">0</div><div class="lbl">Correct 正确</div></div>
+        <div class="result-stat stat-wrong"><div class="num" id="statWrong">0</div><div class="lbl">Wrong 错误</div></div>
+        <div class="result-stat stat-time"><div class="num" id="statTime">0:00</div><div class="lbl">Time 用时</div></div>
+        <div class="result-stat stat-pct"><div class="num" id="statPct">0%</div><div class="lbl">Score 得分率</div></div>
+      </div>
+    </div>
+
+    <!-- Section Breakdown -->
+    <div class="glass" id="sectionBreakdown"></div>
+
+    <!-- Detailed Review -->
+    <div class="glass">
+      <h3>📋 Detailed Review · 详细回顾</h3>
+      <div id="reviewList"></div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+      <button class="btn btn-success" id="btnSubmitGH" onclick="submitToGitHub()">
+        📤 Submit to GitHub · 提交到 GitHub
+      </button>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Retake Quiz · 重新测验</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+//  DATA: 15 Questions — Lesson 2: Word Formation & Morphology
+// ============================================================
+const TOTAL_QUESTIONS = 15;
+
+const QUESTIONS = [
+  // ───── SECTION A: Word Family Match (5 questions) ─────
+  {
+    section: 'A',
+    sectionTitle: 'Word Family Match · 词族匹配',
+    sectionDesc: 'Given a root word, pick the correct derived form. 根据词根，选出正确的派生词。',
+    type: 'radio',
+    instruction: 'Which word means "a person who designs"? 哪个词表示"做设计的人"？',
+    rootWord: 'Design',
+    targetForm: '→ Person (人)',
+    options: ['Designer', 'Designist', 'Designor', 'Designment'],
+    answer: 0,
+    explanation: 'The suffix <strong>-er</strong> is added to "design" to create "designer" (a person who designs). 后缀 -er 加在 design 后面，构成 designer（设计师）。In HMI, a Designer is the person who creates user interfaces. 在 HMI 领域，Designer 是创建用户界面的人。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'Which word means "a person who creates"? 哪个词表示"创造者"？',
+    rootWord: 'Create',
+    targetForm: '→ Person (人)',
+    options: ['Creater', 'Creator', 'Creatist', 'Createment'],
+    answer: 1,
+    explanation: 'The suffix <strong>-or</strong> is used here: "create" → "creator". Note: some verbs take -or instead of -er. 后缀 -or 用于 create → creator（创造者）。注意：有些动词用 -or 而不是 -er。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'Which word means "the process of developing"? 哪个词表示"开发的过程/结果"？',
+    rootWord: 'Develop',
+    targetForm: '→ Abstract Noun (抽象名词)',
+    options: ['Developer', 'Develoption', 'Development', 'Developsis'],
+    answer: 2,
+    explanation: 'The suffix <strong>-ment</strong> turns the verb "develop" into the abstract noun "development" (the process or result of developing). 后缀 -ment 把动词 develop 变成抽象名词 development（开发过程/成果）。'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'Which word means "the act of interacting"? 哪个词表示"交互行为"？',
+    rootWord: 'Interact',
+    targetForm: '→ Abstract Noun (抽象名词)',
+    options: ['Interacter', 'Interactment', 'Interacting', 'Interaction'],
+    answer: 3,
+    explanation: 'The suffix <strong>-tion</strong> (sometimes <strong>-ion</strong>) creates abstract nouns: "interact" → "interaction". 后缀 -tion 构成抽象名词：interact → interaction（交互）。This is a key concept in UI/UX — user interaction! 这是 UI/UX 中的核心概念——用户交互！'
+  },
+  {
+    section: 'A',
+    type: 'radio',
+    instruction: 'Which word means "a person who specializes in art"? 哪个词表示"从事艺术的专业人士"？',
+    rootWord: 'Art',
+    targetForm: '→ Person (人)',
+    options: ['Arter', 'Artor', 'Artist', 'Artment'],
+    answer: 2,
+    explanation: 'The suffix <strong>-ist</strong> means "a person who specializes in": "art" → "artist". 后缀 -ist 表示"专门从事……的人"：art → artist（艺术家）。A UI artist creates visual assets for interfaces. UI 艺术家为界面创建视觉素材。'
+  },
+
+  // ───── SECTION B: Suffix Detective (5 questions) ─────
+  {
+    section: 'B',
+    sectionTitle: 'Suffix Detective · 后缀侦探',
+    sectionDesc: 'Identify the suffix pattern used and what it means. 识别所使用的后缀模式及其含义。',
+    type: 'radio',
+    instruction: 'The word "Navigation" uses which suffix, and what does it indicate? 单词 "Navigation" 使用了哪个后缀？它表示什么？',
+    rootWord: 'Navigate → Navigation',
+    targetForm: 'Identify the suffix 识别后缀',
+    options: [
+      '-tion: The process / abstract concept 过程/抽象概念',
+      '-er: A person who does it 做这件事的人',
+      '-ment: The result of an action 行为的结果',
+      '-ing: Ongoing action 正在进行的动作'
+    ],
+    answer: 0,
+    explanation: '"Navigate" → "Naviga<strong>tion</strong>". The suffix <strong>-tion</strong> turns a verb into a noun meaning "the process of". 后缀 -tion 把动词变成名词，表示"……的过程"。Navigation is essential in car HMI — it guides drivers! 导航在车载 HMI 中至关重要！'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'The word "Alignment" uses which suffix, and what does it indicate? 单词 "Alignment" 使用了哪个后缀？它表示什么？',
+    rootWord: 'Align → Alignment',
+    targetForm: 'Identify the suffix 识别后缀',
+    options: [
+      '-tion: The process / abstract concept 过程/抽象概念',
+      '-er: A person who does it 做这件事的人',
+      '-ment: The result of an action 行为的结果',
+      '-ist: A specialist 专家'
+    ],
+    answer: 2,
+    explanation: '"Align" → "Align<strong>ment</strong>". The suffix <strong>-ment</strong> creates a noun meaning "the result or state of". 后缀 -ment 构成名词，表示"……的结果/状态"。Alignment is crucial in UI layout design! 对齐在 UI 布局设计中至关重要！'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'The word "Specialist" uses which suffix, and what does it indicate? 单词 "Specialist" 使用了哪个后缀？它表示什么？',
+    rootWord: 'Special → Specialist',
+    targetForm: 'Identify the suffix 识别后缀',
+    options: [
+      '-ment: The result of an action 行为的结果',
+      '-ist: A person who specializes 专门从事的人',
+      '-tion: The process 过程',
+      '-ed: Completed state 完成状态'
+    ],
+    answer: 1,
+    explanation: '"Special" → "Special<strong>ist</strong>". The suffix <strong>-ist</strong> creates a noun meaning "a person who specializes in something". 后缀 -ist 构成名词，表示"专门从事某事的人"。An HMI Specialist focuses on human-machine interface design. HMI 专家专注于人机界面设计。'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'The word "Rendering" uses which suffix, and what does it indicate in HMI context? 单词 "Rendering" 使用了哪个后缀？在 HMI 语境中表示什么？',
+    rootWord: 'Render → Rendering',
+    targetForm: 'Identify the suffix 识别后缀',
+    options: [
+      '-er: A person who renders 渲染的人',
+      '-ment: The result of rendering 渲染的结果',
+      '-ing: Progressive/ongoing action 正在进行的动作',
+      '-tion: The abstract process 抽象过程'
+    ],
+    answer: 2,
+    explanation: '"Render" → "Render<strong>ing</strong>". The suffix <strong>-ing</strong> here indicates an ongoing process or progressive state. 后缀 -ing 在这里表示正在进行的过程或状态。In HMI, "Rendering..." means the system is currently processing graphics! 在 HMI 中，"Rendering..." 表示系统正在处理图形！'
+  },
+  {
+    section: 'B',
+    type: 'radio',
+    instruction: 'The word "Saved" uses which suffix, and what does it indicate in a UI context? 单词 "Saved" 使用了哪个后缀？在 UI 语境中表示什么？',
+    rootWord: 'Save → Saved',
+    targetForm: 'Identify the suffix 识别后缀',
+    options: [
+      '-ing: Currently in progress 正在进行中',
+      '-tion: The process of saving 保存的过程',
+      '-er: A person who saves 保存的人',
+      '-ed: Completed state / past action 完成状态/过去的动作'
+    ],
+    answer: 3,
+    explanation: '"Save" → "Sav<strong>ed</strong>". The suffix <strong>-ed</strong> indicates a completed state or past action. 后缀 -ed 表示完成状态或过去的动作。In UI, "File saved" means the save operation is complete. 在 UI 中，"File saved" 意味着保存操作已完成。Compare: "Saving..." (-ing = in progress) vs "Saved" (-ed = done)! 对比：Saving...（进行中）vs Saved（已完成）！'
+  },
+
+  // ───── SECTION C: Apply in Context (5 questions) ─────
+  {
+    section: 'C',
+    sectionTitle: 'Apply in Context · 语境应用',
+    sectionDesc: 'Fill in the blank with the correct word form. Type the answer. 用正确的词形填空。请输入答案。',
+    type: 'text',
+    instruction: 'Fill in the blank with the correct form of the word in brackets. 用括号中单词的正确形式填空。',
+    sentence: 'She is a talented ______ who works at an automotive company. (design)',
+    answer: ['designer'],
+    explanation: 'We need a noun for a person → "design" + <strong>-er</strong> = "<strong>designer</strong>". 我们需要一个表示人的名词 → design + -er = designer（设计师）。She is a talented designer = 她是一名才华横溢的设计师。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Fill in the blank with the correct form of the word in brackets. 用括号中单词的正确形式填空。',
+    sentence: 'The ______ of the new feature took three weeks. (develop)',
+    answer: ['development'],
+    explanation: 'We need an abstract noun (the process/result) → "develop" + <strong>-ment</strong> = "<strong>development</strong>". 我们需要一个抽象名词（过程/结果）→ develop + -ment = development（开发过程）。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Fill in the blank with the correct form of the word in brackets. 用括号中单词的正确形式填空。',
+    sentence: 'The UI shows a spinning icon while the page is ______. (load)',
+    answer: ['loading'],
+    explanation: 'We need the progressive form showing ongoing action → "load" + <strong>-ing</strong> = "<strong>loading</strong>". 我们需要表示正在进行的形式 → load + -ing = loading（加载中）。This is common in UI: "Loading..." indicates the system is still working. 这在 UI 中很常见："Loading..." 表示系统仍在处理。'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Fill in the blank with the correct form of the word in brackets. 用括号中单词的正确形式填空。',
+    sentence: 'User ______ is the most important part of HMI design. (animate)',
+    answer: ['animation'],
+    explanation: 'We need an abstract noun → "animate" → remove -e, add <strong>-tion</strong> = "<strong>animation</strong>". 我们需要一个抽象名词 → animate → 去掉 -e，加 -tion = animation（动画）。Animation makes interfaces feel alive and responsive! 动画让界面更生动、更具响应感！'
+  },
+  {
+    section: 'C',
+    type: 'text',
+    instruction: 'Fill in the blank with the correct form of the word in brackets. 用括号中单词的正确形式填空。',
+    sentence: 'All changes have been ______ successfully. (save)',
+    answer: ['saved'],
+    explanation: 'We need the completed state (past participle) → "save" + <strong>-ed</strong> = "<strong>saved</strong>". 我们需要完成状态（过去分词）→ save + -ed = saved（已保存）。"Changes saved" is a common UI success message! "Changes saved" 是常见的 UI 成功消息！'
+  }
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentQuestion = 0;
+let studentName = '';
+let answers = new Array(TOTAL_QUESTIONS).fill(null);
+let timerInterval = null;
+let startTime = null;
+let elapsedSeconds = 0;
+let titleClickCount = 0;
+
+// ============================================================
+//  UTILITY
+// ============================================================
+function $(id){ return document.getElementById(id) }
+
+function showToast(msg, type='info'){
+  const c = $('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast toast-' + type;
+  const icons = {success:'✅', error:'❌', info:'ℹ️'};
+  t.innerHTML = (icons[type]||'') + ' ' + msg;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(40px)'; t.style.transition='all .4s'; setTimeout(()=>t.remove(),400) }, 4000);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function formatTime(s){
+  const m = Math.floor(s/60);
+  const sec = s % 60;
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+// ============================================================
+//  SETTINGS / GITHUB
+// ============================================================
+function loadSettings(){
+  const s = localStorage.getItem('quiz_gh_settings');
+  if(s){
+    const d = JSON.parse(s);
+    $('ghOwner').value = d.owner || '';
+    $('ghRepo').value = d.repo || '';
+    $('ghToken').value = d.token || '';
+  }
+}
+function saveGitHubSettings(){
+  const d = { owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(), token: $('ghToken').value.trim() };
+  localStorage.setItem('quiz_gh_settings', JSON.stringify(d));
+  showToast('Settings saved! 设置已保存！', 'success');
+}
+function getGitHubSettings(){
+  const s = localStorage.getItem('quiz_gh_settings');
+  return s ? JSON.parse(s) : null;
+}
+function toggleSettings(){
+  const o = $('settingsOverlay');
+  o.classList.toggle('open');
+}
+async function testGitHubConnection(){
+  const s = getGitHubSettings();
+  if(!s || !s.owner || !s.repo || !s.token){
+    showToast('Please fill in all fields first. 请先填写所有字段。', 'error');
+    return;
+  }
+  try{
+    const r = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}`, {
+      headers: { 'Authorization': 'token ' + s.token, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if(r.ok){
+      const data = await r.json();
+      showToast(`Connected to ${data.full_name}! ✓ 连接成功！`, 'success');
+    } else {
+      const err = await r.json();
+      showToast(`Error: ${err.message || r.status}`, 'error');
+    }
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+  }
+}
+
+// ============================================================
+//  QUIZ LOGIC
+// ============================================================
+function startQuiz(){
+  studentName = $('studentName').value.trim();
+  if(!studentName){
+    showToast('Please enter your name. 请输入你的名字。', 'error');
+    return;
+  }
+  currentQuestion = 0;
+  answers = new Array(TOTAL_QUESTIONS).fill(null);
+  startTime = Date.now();
+  elapsedSeconds = 0;
+  timerInterval = setInterval(()=>{
+    elapsedSeconds = Math.floor((Date.now()-startTime)/1000);
+    $('timerDisplay').textContent = formatTime(elapsedSeconds);
+  }, 1000);
+
+  showScreen('screenQuiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQuestion];
+  const i = currentQuestion;
+
+  // Progress
+  const pct = ((i+1)/TOTAL_QUESTIONS)*100;
+  $('progressBar').style.width = pct + '%';
+  $('progressText').textContent = `Question ${i+1} / ${TOTAL_QUESTIONS} · 第 ${i+1} 题`;
+
+  // Nav buttons
+  $('btnPrev').disabled = (i === 0);
+  $('btnNext').textContent = (i === TOTAL_QUESTIONS - 1) ? '🏁 Finish 完成' : 'Next 下一题 →';
+
+  // Build question HTML
+  let html = '';
+
+  // Section header (only on first question of each section)
+  if(q.sectionTitle){
+    const sectionIcon = q.section === 'A' ? '🔤' : q.section === 'B' ? '🔍' : '✍️';
+    html += `<div class="glass glass-sm" style="margin-bottom:16px;text-align:center">
+      <div class="section-badge">${sectionIcon} Section ${q.section}</div>
+      <h2 style="margin-bottom:4px">${q.sectionTitle}</h2>
+      <p class="subtitle">${q.sectionDesc}</p>
+    </div>`;
+  }
+
+  html += `<div class="glass question-card fade-in">`;
+  html += `<div class="q-number">Question ${i+1} · 第 ${i+1} 题 <span class="tag tag-${
+    q.section==='A'?'blue':q.section==='B'?'purple':'green'
+  }" style="margin-left:8px">Section ${q.section}</span></div>`;
+  html += `<p class="q-text">${q.instruction}</p>`;
+
+  // Show root word with arrow for sections A and B
+  if(q.rootWord){
+    html += `<div style="margin:14px 0 6px;display:flex;align-items:center;flex-wrap:wrap">`;
+    html += `<span class="word-highlight">${q.rootWord}</span>`;
+    if(q.targetForm){
+      html += `<span class="word-arrow">→</span>`;
+      html += `<span class="suffix-tag">${q.targetForm}</span>`;
+    }
+    html += `</div>`;
+  }
+
+  // Show sentence for section C
+  if(q.sentence){
+    html += `<div class="q-sentence">${q.sentence}</div>`;
+  }
+
+  if(q.type === 'radio'){
+    html += `<div class="options-grid">`;
+    q.options.forEach((opt, oi) => {
+      const checked = answers[i] === oi ? 'checked' : '';
+      html += `<label class="option-card" onclick="selectOption(${i},${oi})">
+        <input type="radio" name="q${i}" value="${oi}" ${checked}>
+        <div class="radio-dot"></div>
+        <span class="option-text"><strong>${String.fromCharCode(65+oi)}.</strong> ${opt}</span>
+      </label>`;
+    });
+    html += `</div>`;
+  } else {
+    const val = answers[i] || '';
+    html += `<input class="input-field mt-12" id="textAnswer" placeholder="Type your answer here... 在此输入答案..." value="${val}" oninput="answers[${i}]=this.value" autocomplete="off" spellcheck="false">`;
+    html += `<p class="q-hint mt-8">💡 Type only the word form, e.g. "designer". 只需输入词形，例如 "designer"。</p>`;
+  }
+
+  html += `</div>`;
+  $('quizContent').innerHTML = html;
+
+  // Auto-focus text input
+  if(q.type === 'text'){
+    setTimeout(()=>{ const el = document.getElementById('textAnswer'); if(el) el.focus(); }, 100);
+  }
+}
+
+function selectOption(qi, oi){
+  answers[qi] = oi;
+}
+
+function nextQuestion(){
+  // Save text answer if applicable
+  const q = QUESTIONS[currentQuestion];
+  if(q.type === 'text'){
+    const el = document.getElementById('textAnswer');
+    if(el) answers[currentQuestion] = el.value;
+  }
+
+  if(currentQuestion === TOTAL_QUESTIONS - 1){
+    finishQuiz();
+    return;
+  }
+  currentQuestion++;
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevQuestion(){
+  const q = QUESTIONS[currentQuestion];
+  if(q.type === 'text'){
+    const el = document.getElementById('textAnswer');
+    if(el) answers[currentQuestion] = el.value;
+  }
+  if(currentQuestion > 0){
+    currentQuestion--;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ============================================================
+//  GRADING
+// ============================================================
+function checkAnswer(qi){
+  const q = QUESTIONS[qi];
+  const userAns = answers[qi];
+  if(userAns === null || userAns === undefined || userAns === '') return false;
+
+  if(q.type === 'radio'){
+    return userAns === q.answer;
+  } else {
+    // Text: check against array of acceptable answers
+    const cleaned = String(userAns).trim().toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ');
+    return q.answer.some(a => {
+      const ca = a.toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ');
+      return cleaned === ca;
+    });
+  }
+}
+
+function getAnswerText(qi){
+  const q = QUESTIONS[qi];
+  const userAns = answers[qi];
+  if(userAns === null || userAns === undefined || userAns === '') return '(no answer 未作答)';
+  if(q.type === 'radio') return q.options[userAns];
+  return String(userAns);
+}
+
+function getCorrectText(qi){
+  const q = QUESTIONS[qi];
+  if(q.type === 'radio') return q.options[q.answer];
+  return q.answer[0];
+}
+
+// ============================================================
+//  FINISH & RESULTS
+// ============================================================
+function finishQuiz(){
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  const sectionScores = {A:0,B:0,C:0};
+  const sectionTotals = {A:5,B:5,C:5};
+  const results = [];
+
+  QUESTIONS.forEach((q, i) => {
+    const isCorrect = checkAnswer(i);
+    if(isCorrect){ correct++; sectionScores[q.section]++; }
+    results.push({
+      num: i+1,
+      section: q.section,
+      question: q.sentence || q.rootWord || '',
+      instruction: q.instruction,
+      userAnswer: getAnswerText(i),
+      correctAnswer: getCorrectText(i),
+      isCorrect,
+      explanation: q.explanation
+    });
+  });
+
+  // Show results screen
+  showScreen('screenResults');
+  $('resultStudentName').textContent = `${studentName} · ${new Date().toLocaleDateString('zh-CN')}`;
+
+  // Animate score ring
+  const pct = correct / TOTAL_QUESTIONS;
+  const circumference = 2 * Math.PI * 80; // ~502
+  setTimeout(()=>{
+    $('scoreRing').style.strokeDashoffset = circumference * (1 - pct);
+  }, 300);
+
+  // Animate score number
+  let counted = 0;
+  const interval = setInterval(()=>{
+    counted++;
+    $('scoreNumber').textContent = counted;
+    if(counted >= correct) clearInterval(interval);
+  }, 80);
+
+  $('statCorrect').textContent = correct;
+  $('statWrong').textContent = TOTAL_QUESTIONS - correct;
+  $('statTime').textContent = formatTime(elapsedSeconds);
+  $('statPct').textContent = Math.round(pct*100) + '%';
+
+  // Section breakdown
+  let sbHtml = '<h3>📊 Section Breakdown · 各板块得分</h3><div class="result-grid" style="margin-top:16px">';
+  const sectionMeta = {
+    A: {label:'Word Family 词族匹配', color:'var(--primary)', icon:'🔤'},
+    B: {label:'Suffix Detective 后缀侦探', color:'var(--secondary)', icon:'🔍'},
+    C: {label:'Context 语境应用', color:'var(--success)', icon:'✍️'}
+  };
+  for(const s of ['A','B','C']){
+    const m = sectionMeta[s];
+    const sPct = Math.round((sectionScores[s]/sectionTotals[s])*100);
+    sbHtml += `<div class="result-stat">
+      <div style="font-size:1.2rem;margin-bottom:4px">${m.icon}</div>
+      <div class="num" style="color:${m.color}">${sectionScores[s]}/${sectionTotals[s]}</div>
+      <div class="lbl">${m.label}</div>
+      <div style="margin-top:6px;height:4px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden">
+        <div style="height:100%;width:${sPct}%;background:${m.color};border-radius:100px;transition:width 1s ease"></div>
+      </div>
+    </div>`;
+  }
+  sbHtml += '</div>';
+  $('sectionBreakdown').innerHTML = sbHtml;
+
+  // Detailed review
+  let rvHtml = '';
+  results.forEach(r => {
+    const statusClass = r.isCorrect ? 'correct' : 'wrong';
+    const statusIcon = r.isCorrect ? '✅' : '❌';
+    const sectionColor = r.section === 'A' ? 'tag-blue' : r.section === 'B' ? 'tag-purple' : 'tag-green';
+    rvHtml += `<div class="review-item">
+      <div class="review-q"><strong>Q${r.num}</strong> <span class="tag ${sectionColor}" style="font-size:.7rem">Section ${r.section}</span> ${r.instruction}</div>
+      <div class="review-status ${statusClass}">${statusIcon} ${r.isCorrect ? 'Correct 正确' : 'Incorrect 错误'}</div>
+      <div class="review-answers">
+        Your answer 你的答案: <span>${r.userAnswer}</span><br>
+        Correct answer 正确答案: <span style="color:var(--success)">${r.correctAnswer}</span>
+      </div>
+      <div class="review-explanation">💡 ${r.explanation}</div>
+    </div>`;
+  });
+  $('reviewList').innerHTML = rvHtml;
+
+  // Store results for submission
+  window._quizResults = { studentName, correct, total:TOTAL_QUESTIONS, elapsedSeconds, sectionScores, results, date: new Date().toISOString() };
+
+  // Scroll to top
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ============================================================
+//  GITHUB SUBMISSION
+// ============================================================
+async function submitToGitHub(){
+  const s = getGitHubSettings();
+  if(!s || !s.owner || !s.repo || !s.token){
+    showToast('GitHub not configured. Open Settings (gear icon) to configure. GitHub 未配置，请点击齿轮图标进行设置。', 'error');
+    return;
+  }
+
+  const r = window._quizResults;
+  if(!r){ showToast('No results to submit. 没有可提交的结果。', 'error'); return; }
+
+  const btn = $('btnSubmitGH');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+  const dateStr = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+  const title = `[Quiz Result] ${r.studentName} - Lesson 2 - ${dateStr} - Score: ${r.correct}/${r.total}`;
+
+  let body = `# 🧩 Quiz Result · 测验结果\n\n`;
+  body += `**Lesson 2: Word Formation & Morphology · 词性转换与构词法**\n\n`;
+  body += `| Field | Value |\n|---|---|\n`;
+  body += `| **Student 学生** | ${r.studentName} |\n`;
+  body += `| **Score 分数** | ${r.correct} / ${r.total} (${Math.round(r.correct/r.total*100)}%) |\n`;
+  body += `| **Time 用时** | ${formatTime(r.elapsedSeconds)} |\n`;
+  body += `| **Date 日期** | ${r.date} |\n`;
+  body += `| **Section A — Word Family** | ${r.sectionScores.A}/5 |\n`;
+  body += `| **Section B — Suffix Detective** | ${r.sectionScores.B}/5 |\n`;
+  body += `| **Section C — Apply in Context** | ${r.sectionScores.C}/5 |\n\n`;
+
+  body += `## 📋 Detailed Answers · 详细答案\n\n`;
+  body += `| # | Section | Question | Student Answer | Correct Answer | Result |\n`;
+  body += `|---|---|---|---|---|---|\n`;
+  r.results.forEach(res => {
+    const icon = res.isCorrect ? '✅' : '❌';
+    const ua = res.userAnswer.replace(/\|/g,'\\|').substring(0,80);
+    const ca = res.correctAnswer.replace(/\|/g,'\\|').substring(0,80);
+    const q = (res.question || res.instruction).replace(/\|/g,'\\|').substring(0,60);
+    body += `| ${res.num} | ${res.section} | ${q} | ${ua} | ${ca} | ${icon} |\n`;
+  });
+
+  body += `\n---\n*Submitted automatically from Lesson 2 Quiz · 由第二课测验自动提交*\n`;
+
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues`, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'token ' + s.token,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        title: title,
+        body: body,
+        labels: ['quiz', 'lesson-2']
+      })
+    });
+
+    if(resp.ok || resp.status === 201){
+      const data = await resp.json();
+      showToast(`Submitted successfully! Issue #${data.number} created. 提交成功！`, 'success');
+      btn.innerHTML = '✅ Submitted 已提交';
+      btn.disabled = true;
+    } else {
+      const err = await resp.json();
+      showToast(`GitHub Error: ${err.message || resp.status}`, 'error');
+      btn.innerHTML = '📤 Submit to GitHub · 提交到 GitHub';
+      btn.disabled = false;
+    }
+  } catch(e){
+    showToast('Network error. Please try again. 网络错误，请重试。', 'error');
+    btn.innerHTML = '📤 Submit to GitHub · 提交到 GitHub';
+    btn.disabled = false;
+  }
+}
+
+// ============================================================
+//  TEACHER PANEL
+// ============================================================
+// Secret access: click title 5 times or Ctrl+Shift+T
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && e.shiftKey && e.key === 'T'){
+    e.preventDefault();
+    openTeacherPanel();
+  }
+});
+
+function openTeacherPanel(){
+  $('teacherOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeTeacherPanel(){
+  $('teacherOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function fetchSubmissions(){
+  const s = getGitHubSettings();
+  if(!s || !s.owner || !s.repo || !s.token){
+    showToast('GitHub not configured. 请先配置 GitHub。', 'error');
+    return;
+  }
+
+  $('teacherIssueList').innerHTML = '<div class="text-center" style="padding:30px"><span class="spinner"></span> Loading...</div>';
+
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues?labels=quiz,lesson-2&state=all&per_page=50&sort=created&direction=desc`, {
+      headers: { 'Authorization': 'token ' + s.token, 'Accept': 'application/vnd.github.v3+json' }
+    });
+
+    if(!resp.ok){
+      const err = await resp.json();
+      showToast(`Error: ${err.message}`, 'error');
+      $('teacherIssueList').innerHTML = `<p style="color:var(--danger);text-align:center">Error loading issues.</p>`;
+      return;
+    }
+
+    const issues = await resp.json();
+    $('issueCount').textContent = `${issues.length} submission${issues.length!==1?'s':''}`;
+
+    if(issues.length === 0){
+      $('teacherIssueList').innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:30px">No submissions found. 暂无提交。</p>';
+      return;
+    }
+
+    let html = '';
+    issues.forEach(issue => {
+      const stateColor = issue.state === 'open' ? 'var(--success)' : 'var(--text-dim)';
+      const stateLabel = issue.state === 'open' ? '🟢 Open 待批改' : '✅ Closed 已批改';
+      const date = new Date(issue.created_at).toLocaleString('zh-CN');
+
+      html += `<div class="issue-card">
+        <div class="issue-title">${issue.title}</div>
+        <div class="issue-meta">
+          <span style="color:${stateColor}">${stateLabel}</span>
+          <span>📅 ${date}</span>
+          <span>#${issue.number}</span>
+          ${issue.labels.map(l=>`<span class="issue-label">${l.name}</span>`).join('')}
+        </div>
+        <div class="issue-body-preview">${issue.body ? issue.body.substring(0, 800) : '(no body)'}</div>
+        <div class="issue-actions">
+          <button class="btn btn-sm btn-outline" onclick="window.open('${issue.html_url}','_blank')">🔗 View on GitHub</button>
+          ${issue.state === 'open' ? `
+            <button class="btn btn-sm btn-outline" onclick="addTeacherComment(${issue.number})">💬 Add Comment 添加评语</button>
+            <button class="btn btn-sm btn-success" onclick="closeIssue(${issue.number})">✅ Mark Graded 标记已批改</button>
+          ` : ''}
+        </div>
+      </div>`;
+    });
+
+    $('teacherIssueList').innerHTML = html;
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+    $('teacherIssueList').innerHTML = `<p style="color:var(--danger);text-align:center">Network error.</p>`;
+  }
+}
+
+async function addTeacherComment(issueNum){
+  const comment = prompt('Enter your comment / feedback for this submission:\n请输入你对此次提交的评语：');
+  if(!comment) return;
+
+  const s = getGitHubSettings();
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues/${issueNum}/comments`, {
+      method:'POST',
+      headers:{'Authorization':'token '+s.token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body: JSON.stringify({ body: `## 🎓 Teacher Feedback · 教师评语\n\n${comment}\n\n---\n*Posted from Teacher Panel — Lesson 2 Quiz*` })
+    });
+    if(resp.ok){
+      showToast('Comment added! 评语已添加！', 'success');
+    } else {
+      showToast('Failed to add comment. 添加评语失败。', 'error');
+    }
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+  }
+}
+
+async function closeIssue(issueNum){
+  if(!confirm('Mark this submission as graded (close the issue)?\n确认将此提交标记为已批改（关闭 Issue）？')) return;
+
+  const s = getGitHubSettings();
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${s.owner}/${s.repo}/issues/${issueNum}`, {
+      method:'PATCH',
+      headers:{'Authorization':'token '+s.token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body: JSON.stringify({ state: 'closed' })
+    });
+    if(resp.ok){
+      showToast('Issue closed! Marked as graded. 已标记为已批改。', 'success');
+      fetchSubmissions();
+    } else {
+      showToast('Failed to close issue. 关闭 Issue 失败。', 'error');
+    }
+  } catch(e){
+    showToast('Network error. 网络错误。', 'error');
+  }
+}
+
+// ============================================================
+//  TITLE CLICK COUNTER (secret teacher access)
+// ============================================================
+document.addEventListener('click', e => {
+  // Check if clicked on main title
+  const h1 = e.target.closest('h1');
+  if(h1 && h1.closest('#screenWelcome')){
+    titleClickCount++;
+    if(titleClickCount >= 5){
+      titleClickCount = 0;
+      openTeacherPanel();
+    }
+  } else {
+    titleClickCount = 0;
+  }
+});
+
+// ============================================================
+//  KEYBOARD NAVIGATION
+// ============================================================
+document.addEventListener('keydown', e => {
+  if($('screenQuiz').classList.contains('active')){
+    if(e.key === 'ArrowRight' || e.key === 'Enter'){
+      if(document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+        e.preventDefault();
+        nextQuestion();
+      }
+    }
+    if(e.key === 'ArrowLeft'){
+      if(document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+        e.preventDefault();
+        prevQuestion();
+      }
+    }
+    // Number keys for radio options
+    if(['1','2','3','4','5'].includes(e.key)){
+      const q = QUESTIONS[currentQuestion];
+      if(q.type === 'radio' && document.activeElement.tagName !== 'INPUT'){
+        const idx = parseInt(e.key) - 1;
+        if(idx < q.options.length){
+          selectOption(currentQuestion, idx);
+          renderQuestion();
+        }
+      }
+    }
+  }
+  // Enter key on welcome screen starts quiz
+  if($('screenWelcome').classList.contains('active') && e.key === 'Enter'){
+    startQuiz();
+  }
+});
+
+// ============================================================
+//  INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadSettings();
+});
+</script>
+</body>
+</html>

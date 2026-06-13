@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Phonetics Mastery — 国际音标全攻略</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+        :root {
+            --bg-color: #050811; --surface-bg: rgba(17, 24, 39, 0.75);
+            --primary: #3b82f6; --primary-glow: rgba(59, 130, 246, 0.4);
+            --secondary: #8b5cf6; --text-main: #f1f5f9; --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08); --success: #10b981;
+            --warning: #f59e0b; --pink: #ec4899; --cyan: #06b6d4; --orange: #f97316;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif; background-color: var(--bg-color);
+            color: var(--text-main); overflow: hidden; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(189, 0, 255, 0.08) 0%, transparent 50%);
+        }
+        .particles { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+        .particle { position: absolute; border-radius: 50%; opacity: 0.3; animation: floatP linear infinite; }
+        @keyframes floatP {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.3; } 90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+        .presentation { width: 100%; height: 100%; position: relative; z-index: 1; }
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+            transform: scale(0.92) translateY(20px); padding: 3rem;
+        }
+        .slide.active { opacity: 1; visibility: visible; transform: scale(1) translateY(0); }
+        .slide-content {
+            width: 100%; max-width: 1200px; background: var(--surface-bg);
+            backdrop-filter: blur(24px); border: 1px solid var(--border-color);
+            border-radius: 28px; padding: 3rem 3.5rem;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .slide-content::-webkit-scrollbar { width: 4px; }
+        .slide-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+        .slide-tag {
+            display: inline-block; padding: 0.4rem 1rem;
+            background: rgba(0, 240, 255, 0.15); color: #00f0ff;
+            border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 2px; margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 240, 255, 0.3); text-transform: uppercase;
+        }
+        .slide-title {
+            font-family: 'Montserrat', sans-serif; font-size: 2.8rem; font-weight: 800;
+            margin-bottom: 1rem; background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;
+        }
+        .slide-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+        .card {
+            background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 1.5rem; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        .card-title { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .metaphor-box {
+            background: rgba(0, 240, 255, 0.08); border-left: 5px solid #00f0ff;
+            padding: 1.5rem; border-radius: 0 14px 14px 0; font-size: 1.05rem; line-height: 1.7;
+        }
+        .ipa-char {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 52px; height: 52px; border-radius: 12px; font-size: 1.4rem;
+            font-weight: 700; margin: 0.3rem; transition: all 0.3s; cursor: default;
+        }
+        .ipa-char:hover { transform: scale(1.15); }
+        .ipa-vowel { background: rgba(236,72,153,0.15); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
+        .ipa-consonant { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .ipa-diphthong { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+        .example-word { font-size: 0.9rem; color: var(--text-muted); padding: 0.4rem 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+        .example-word strong { color: #fff; }
+        .example-word .ipa { color: var(--cyan); font-size: 0.85rem; }
+        .tip-box {
+            background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px; padding: 1rem 1.2rem; font-size: 0.9rem; color: #6ee7b7; margin-top: 1rem;
+        }
+        .compare-row {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.8rem 1rem; border-radius: 12px; margin-bottom: 0.6rem;
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border-color);
+        }
+        .compare-word { font-weight: 600; font-size: 1.1rem; min-width: 100px; }
+        .compare-ipa { color: var(--cyan); min-width: 120px; }
+        .compare-meaning { color: var(--text-muted); font-size: 0.9rem; flex: 1; }
+        .compare-tag {
+            padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+        }
+        .controls {
+            position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 1rem; z-index: 100; background: rgba(0,0,0,0.6);
+            padding: 0.6rem 1.2rem; border-radius: 30px; backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color); align-items: center;
+        }
+        .btn-nav {
+            background: transparent; color: #fff; border: none; font-size: 1rem;
+            cursor: pointer; padding: 0.4rem 0.8rem; border-radius: 8px; transition: background 0.2s;
+        }
+        .btn-nav:hover { background: rgba(255,255,255,0.1); }
+        .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+        .progress-dots { display: flex; align-items: center; gap: 0.35rem; margin: 0 0.5rem; }
+        .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.15); transition: all 0.3s; cursor: pointer;
+        }
+        .dot.active { background: #00f0ff; box-shadow: 0 0 8px rgba(0,240,255,0.5); transform: scale(1.3); }
+        .slide-counter { font-size: 0.8rem; color: var(--text-muted); min-width: 50px; text-align: center; }
+        .hint { position: fixed; bottom: 1.5rem; right: 1.5rem; color: rgba(255,255,255,0.2); font-size: 0.75rem; }
+        .divider { height: 1px; background: var(--border-color); margin: 1.5rem 0; }
+        .quiz-link-box {
+            background: linear-gradient(135deg, rgba(0,240,255,0.12), rgba(189,0,255,0.12));
+            border: 1px solid rgba(0,240,255,0.3); border-radius: 16px; padding: 2rem; text-align: center; margin-top: 1.5rem;
+        }
+        .quiz-link-box a { color: #00f0ff; font-size: 1.2rem; font-weight: 600; text-decoration: none; }
+        .quiz-link-box a:hover { color: #67e8f9; }
+        .stress-demo { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; text-align: center; padding: 1rem; }
+        .stress-high { color: #ec4899; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+        .stress-low { color: var(--text-muted); font-weight: 400; }
+    </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="presentation" id="presentation">
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide active">
+        <div class="slide-content" style="text-align:center;">
+            <span class="slide-tag">Module 1</span>
+            <h1 class="slide-title">Phonetics Mastery<br>国际音标全攻略</h1>
+            <p class="slide-subtitle">掌握英语发音的"设计规范" — 像定义 Design Token 一样定义每个音</p>
+            <div class="metaphor-box" style="text-align:left;">
+                <p>🎙️ <strong>学习心法：</strong> 国际音标就像设计系统里的 <strong>Design Tokens</strong>。</p><br>
+                <p>• <strong>元音 Vowels</strong> = Color Tokens（颜色令牌，决定"音色"）</p>
+                <p>• <strong>辅音 Consonants</strong> = Shape Tokens（形状令牌，决定"音形"）</p>
+                <p>• <strong>重音 Stress</strong> = Typography Weight（字重，决定"轻重缓急"）</p>
+            </div>
+            <div style="margin-top:2rem;color:var(--text-muted);font-size:0.9rem;">
+                ⌨️ 按 ← → 方向键翻页 &nbsp;|&nbsp; 共 <span id="totalSlides"></span> 页
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: IPA OVERVIEW -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag">IPA System</span>
+            <h2 class="slide-title">The Sound Palette 音标全家福</h2>
+            <p class="slide-subtitle">英语有 44 个基础音素 — 20 个元音 + 24 个辅音</p>
+            <div class="grid-2">
+                <div class="card" style="border-top:3px solid #ec4899;">
+                    <div class="card-title" style="color:#f472b6;">🔴 Vowels 元音 (20个)</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">发音时气流不受阻碍，声带振动</p>
+                    <div>
+                        <p style="font-size:0.8rem;color:#f9a8d4;margin-bottom:0.4rem;">短元音 Short Vowels (7):</p>
+                        <span class="ipa-char ipa-vowel">/ɪ/</span>
+                        <span class="ipa-char ipa-vowel">/e/</span>
+                        <span class="ipa-char ipa-vowel">/æ/</span>
+                        <span class="ipa-char ipa-vowel">/ʌ/</span>
+                        <span class="ipa-char ipa-vowel">/ɒ/</span>
+                        <span class="ipa-char ipa-vowel">/ʊ/</span>
+                        <span class="ipa-char ipa-vowel">/ə/</span>
+                    </div>
+                    <div style="margin-top:0.6rem;">
+                        <p style="font-size:0.8rem;color:#f9a8d4;margin-bottom:0.4rem;">长元音 Long Vowels (5):</p>
+                        <span class="ipa-char ipa-vowel">/iː/</span>
+                        <span class="ipa-char ipa-vowel">/ɑː/</span>
+                        <span class="ipa-char ipa-vowel">/ɔː/</span>
+                        <span class="ipa-char ipa-vowel">/uː/</span>
+                        <span class="ipa-char ipa-vowel">/ɜː/</span>
+                    </div>
+                    <div style="margin-top:0.6rem;">
+                        <p style="font-size:0.8rem;color:#fbbf24;margin-bottom:0.4rem;">双元音 Diphthongs (8):</p>
+                        <span class="ipa-char ipa-diphthong">/eɪ/</span>
+                        <span class="ipa-char ipa-diphthong">/aɪ/</span>
+                        <span class="ipa-char ipa-diphthong">/ɔɪ/</span>
+                        <span class="ipa-char ipa-diphthong">/aʊ/</span>
+                        <span class="ipa-char ipa-diphthong">/əʊ/</span>
+                        <span class="ipa-char ipa-diphthong">/ɪə/</span>
+                        <span class="ipa-char ipa-diphthong">/eə/</span>
+                        <span class="ipa-char ipa-diphthong">/ʊə/</span>
+                    </div>
+                </div>
+                <div class="card" style="border-top:3px solid #3b82f6;">
+                    <div class="card-title" style="color:#60a5fa;">🔵 Consonants 辅音 (24个)</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">发音时气流受到阻碍</p>
+                    <div>
+                        <p style="font-size:0.8rem;color:#93c5fd;margin-bottom:0.4rem;">爆破音 Plosives (6):</p>
+                        <span class="ipa-char ipa-consonant">/p/</span>
+                        <span class="ipa-char ipa-consonant">/b/</span>
+                        <span class="ipa-char ipa-consonant">/t/</span>
+                        <span class="ipa-char ipa-consonant">/d/</span>
+                        <span class="ipa-char ipa-consonant">/k/</span>
+                        <span class="ipa-char ipa-consonant">/g/</span>
+                    </div>
+                    <div style="margin-top:0.4rem;">
+                        <p style="font-size:0.8rem;color:#93c5fd;margin-bottom:0.4rem;">摩擦音 Fricatives (9):</p>
+                        <span class="ipa-char ipa-consonant">/f/</span>
+                        <span class="ipa-char ipa-consonant">/v/</span>
+                        <span class="ipa-char ipa-consonant">/θ/</span>
+                        <span class="ipa-char ipa-consonant">/ð/</span>
+                        <span class="ipa-char ipa-consonant">/s/</span>
+                        <span class="ipa-char ipa-consonant">/z/</span>
+                        <span class="ipa-char ipa-consonant">/ʃ/</span>
+                        <span class="ipa-char ipa-consonant">/ʒ/</span>
+                        <span class="ipa-char ipa-consonant">/h/</span>
+                    </div>
+                    <div style="margin-top:0.4rem;">
+                        <p style="font-size:0.8rem;color:#93c5fd;margin-bottom:0.4rem;">其他 Others (9):</p>
+                        <span class="ipa-char ipa-consonant">/tʃ/</span>
+                        <span class="ipa-char ipa-consonant">/dʒ/</span>
+                        <span class="ipa-char ipa-consonant">/m/</span>
+                        <span class="ipa-char ipa-consonant">/n/</span>
+                        <span class="ipa-char ipa-consonant">/ŋ/</span>
+                        <span class="ipa-char ipa-consonant">/l/</span>
+                        <span class="ipa-char ipa-consonant">/r/</span>
+                        <span class="ipa-char ipa-consonant">/w/</span>
+                        <span class="ipa-char ipa-consonant">/j/</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: VOWEL TRAPS -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(236,72,153,0.15);color:#f472b6;border-color:rgba(236,72,153,0.3);">Key Point</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#f472b6,#ec4899);-webkit-background-clip:text;">Vowel Traps 元音陷阱</h2>
+            <p class="slide-subtitle">这些长得像的元音，发音差别很大！</p>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title" style="color:#f472b6;">长 vs 短 "oo" 之战</div>
+                    <div class="compare-row">
+                        <span class="compare-word">moon</span>
+                        <span class="compare-ipa">/muːn/</span>
+                        <span class="compare-meaning">月亮</span>
+                        <span class="compare-tag" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">长音 /uː/</span>
+                    </div>
+                    <div class="compare-row">
+                        <span class="compare-word">spoon</span>
+                        <span class="compare-ipa">/spuːn/</span>
+                        <span class="compare-meaning">勺子</span>
+                        <span class="compare-tag" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">长音 /uː/</span>
+                    </div>
+                    <div class="compare-row" style="border-color:rgba(245,158,11,0.3);">
+                        <span class="compare-word">look</span>
+                        <span class="compare-ipa">/lʊk/</span>
+                        <span class="compare-meaning">看</span>
+                        <span class="compare-tag" style="background:rgba(245,158,11,0.2);color:#fcd34d;">短音 /ʊ/</span>
+                    </div>
+                    <div class="compare-row" style="border-color:rgba(245,158,11,0.3);">
+                        <span class="compare-word">cook</span>
+                        <span class="compare-ipa">/kʊk/</span>
+                        <span class="compare-meaning">烹饪</span>
+                        <span class="compare-tag" style="background:rgba(245,158,11,0.2);color:#fcd34d;">短音 /ʊ/</span>
+                    </div>
+                    <div class="tip-box">
+                        💡 规律：以爆破音(k, t, d)结尾的 oo 通常是短音
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color:#f59e0b;">特殊的 "oo" 例外</div>
+                    <div class="compare-row" style="border-color:rgba(249,115,22,0.3);">
+                        <span class="compare-word">blood</span>
+                        <span class="compare-ipa">/blʌd/</span>
+                        <span class="compare-meaning">血</span>
+                        <span class="compare-tag" style="background:rgba(249,115,22,0.2);color:#fb923c;">发 /ʌ/ !</span>
+                    </div>
+                    <div class="compare-row" style="border-color:rgba(249,115,22,0.3);">
+                        <span class="compare-word">flood</span>
+                        <span class="compare-ipa">/flʌd/</span>
+                        <span class="compare-meaning">洪水</span>
+                        <span class="compare-tag" style="background:rgba(249,115,22,0.2);color:#fb923c;">发 /ʌ/ !</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="card-title" style="color:#06b6d4;margin-top:0.5rem;">咬舌音 "th" 清浊对比</div>
+                    <div class="compare-row">
+                        <span class="compare-word">think</span>
+                        <span class="compare-ipa">/θɪŋk/</span>
+                        <span class="compare-meaning">想</span>
+                        <span class="compare-tag" style="background:rgba(6,182,212,0.2);color:#67e8f9;">清辅音 /θ/</span>
+                    </div>
+                    <div class="compare-row">
+                        <span class="compare-word">the</span>
+                        <span class="compare-ipa">/ðə/</span>
+                        <span class="compare-meaning">这个</span>
+                        <span class="compare-tag" style="background:rgba(139,92,246,0.2);color:#c4b5fd;">浊辅音 /ð/</span>
+                    </div>
+                    <div class="tip-box">
+                        💡 /θ/ 只送气不振动 | /ð/ 送气且声带振动
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: SILENT LETTERS -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(139,92,246,0.15);color:#a78bfa;border-color:rgba(139,92,246,0.3);">Trap Alert</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;">Silent Letters 隐形字母</h2>
+            <p class="slide-subtitle">这些字母写在那里，但完全不发音！</p>
+            <div class="grid-3">
+                <div class="card" style="text-align:center;">
+                    <div class="card-title" style="color:#a78bfa;">🔇 Silent K</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">kn- 开头时 k 不发音</p>
+                    <div class="example-word"><strong>know</strong> → /nəʊ/ <span style="color:var(--text-muted);">知道</span></div>
+                    <div class="example-word"><strong>knife</strong> → /naɪf/ <span style="color:var(--text-muted);">刀</span></div>
+                    <div class="example-word"><strong>knock</strong> → /nɒk/ <span style="color:var(--text-muted);">敲</span></div>
+                    <div class="example-word"><strong>knee</strong> → /niː/ <span style="color:var(--text-muted);">膝盖</span></div>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-title" style="color:#f472b6;">🔇 Silent L</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">-alk, -alf 中 l 不发音</p>
+                    <div class="example-word"><strong>talk</strong> → /tɔːk/ <span style="color:var(--text-muted);">说话</span></div>
+                    <div class="example-word"><strong>walk</strong> → /wɔːk/ <span style="color:var(--text-muted);">走路</span></div>
+                    <div class="example-word"><strong>chalk</strong> → /tʃɔːk/ <span style="color:var(--text-muted);">粉笔</span></div>
+                    <div class="example-word"><strong>half</strong> → /hɑːf/ <span style="color:var(--text-muted);">一半</span></div>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-title" style="color:#fbbf24;">🔇 Silent W</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">wr- 开头时 w 不发音</p>
+                    <div class="example-word"><strong>write</strong> → /raɪt/ <span style="color:var(--text-muted);">写</span></div>
+                    <div class="example-word"><strong>wrong</strong> → /rɒŋ/ <span style="color:var(--text-muted);">错误</span></div>
+                    <div class="example-word"><strong>wrap</strong> → /ræp/ <span style="color:var(--text-muted);">包裹</span></div>
+                    <div class="example-word"><strong>wrist</strong> → /rɪst/ <span style="color:var(--text-muted);">手腕</span></div>
+                </div>
+            </div>
+            <div class="tip-box">
+                🎨 <strong>设计师联想：</strong> 隐形字母就像 UI 中的 <strong>Hidden Element</strong> — 它在代码里存在（写在单词里），但 render（发音）时不可见（不发音）！
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: WORD STRESS -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(245,158,11,0.15);color:#fbbf24;border-color:rgba(245,158,11,0.3);">Rhythm</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;">Word Stress 单词重音</h2>
+            <p class="slide-subtitle">重音放错 = font-weight 用错 = 整个 UI 失衡</p>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title" style="color:#fbbf24;">🔊 重音在第一音节</div>
+                    <div class="stress-demo"><span class="stress-high">AIR</span><span class="stress-low">port</span></div>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">机场 /ˈeəpɔːt/</p>
+                    <div class="divider"></div>
+                    <div class="stress-demo"><span class="stress-high">MES</span><span class="stress-low">sage</span></div>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">消息 /ˈmesɪdʒ/</p>
+                    <div class="divider"></div>
+                    <div class="stress-demo"><span class="stress-high">CHOC</span><span class="stress-low">o</span><span class="stress-low">late</span></div>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">巧克力 /ˈtʃɒklət/</p>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color:#ec4899;">🔊 重音在第二音节</div>
+                    <div class="stress-demo"><span class="stress-low">ma</span><span class="stress-high">SSAGE</span></div>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">按摩 /məˈsɑːʒ/ ← 注意和 message 区分！</p>
+                    <div class="divider"></div>
+                    <div class="stress-demo"><span class="stress-low">a</span><span class="stress-high">WARD</span></div>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">奖励 /əˈwɔːd/</p>
+                    <div class="divider"></div>
+                    <div class="stress-demo"><span class="stress-low">de</span><span class="stress-high">SIGN</span></div>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">设计 /dɪˈzaɪn/</p>
+                </div>
+            </div>
+            <div class="tip-box" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:#fcd34d;">
+                ⚠️ <strong>经典易混对：</strong> <strong>MES</strong>sage（消息）vs ma<strong>SSAGE</strong>（按摩）— 重音位置不同，意思完全不同！
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: /ɔː/ SOUND FAMILY -->
+    <div class="slide">
+        <div class="slide-content">
+            <span class="slide-tag" style="background:rgba(6,182,212,0.15);color:#22d3ee;border-color:rgba(6,182,212,0.3);">Sound Family</span>
+            <h2 class="slide-title" style="background:linear-gradient(135deg,#22d3ee,#06b6d4);-webkit-background-clip:text;">The /ɔː/ Family 长元音家族</h2>
+            <p class="slide-subtitle">这些词虽然拼写不同，但都发同一个长元音 /ɔː/</p>
+            <div class="grid-4">
+                <div class="card" style="text-align:center;">
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">-aw 组</p>
+                    <div class="example-word"><strong>law</strong> <span class="ipa">/lɔː/</span></div>
+                    <div class="example-word"><strong>draw</strong> <span class="ipa">/drɔː/</span></div>
+                    <div class="example-word"><strong>paw</strong> <span class="ipa">/pɔː/</span></div>
+                    <div class="example-word"><strong>jaw</strong> <span class="ipa">/dʒɔː/</span></div>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">-al(k) 组</p>
+                    <div class="example-word"><strong>talk</strong> <span class="ipa">/tɔːk/</span></div>
+                    <div class="example-word"><strong>walk</strong> <span class="ipa">/wɔːk/</span></div>
+                    <div class="example-word"><strong>chalk</strong> <span class="ipa">/tʃɔːk/</span></div>
+                    <div class="example-word"><strong>ball</strong> <span class="ipa">/bɔːl/</span></div>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">-or(e) 组</p>
+                    <div class="example-word"><strong>more</strong> <span class="ipa">/mɔː/</span></div>
+                    <div class="example-word"><strong>store</strong> <span class="ipa">/stɔː/</span></div>
+                    <div class="example-word"><strong>core</strong> <span class="ipa">/kɔː/</span></div>
+                    <div class="example-word"><strong>born</strong> <span class="ipa">/bɔːn/</span></div>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">-au/ou 组</p>
+                    <div class="example-word"><strong>cause</strong> <span class="ipa">/kɔːz/</span></div>
+                    <div class="example-word"><strong>sauce</strong> <span class="ipa">/sɔːs/</span></div>
+                    <div class="example-word"><strong>thought</strong> <span class="ipa">/θɔːt/</span></div>
+                    <div class="example-word"><strong>bought</strong> <span class="ipa">/bɔːt/</span></div>
+                </div>
+            </div>
+            <div class="tip-box" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.2);color:#67e8f9;">
+                🎨 <strong>记忆法：</strong> 不管拼写是 aw, al, or, au, ou — 统统发同一个音 /ɔː/ (嘴巴收圆，拉长发音)
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: SUMMARY -->
+    <div class="slide">
+        <div class="slide-content" style="text-align:center;">
+            <span class="slide-tag" style="background:rgba(139,92,246,0.15);color:#a78bfa;border-color:rgba(139,92,246,0.3);">Summary</span>
+            <h2 class="slide-title">Lesson 1 Recap 第一课总结</h2>
+            <p class="slide-subtitle">今天我们掌握了英语发音的"设计规范"</p>
+            <div class="grid-3" style="text-align:left;margin-bottom:2rem;">
+                <div class="card" style="border-top:3px solid #ec4899;">
+                    <div class="card-title" style="color:#f472b6;">🔴 元音系统</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">7短 + 5长 + 8双 = 20个元音<br>注意长短音对比和 oo 陷阱</p>
+                </div>
+                <div class="card" style="border-top:3px solid #3b82f6;">
+                    <div class="card-title" style="color:#60a5fa;">🔵 辅音要点</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">咬舌音 th 清浊对比<br>隐形字母 kn-, wr-, -alk</p>
+                </div>
+                <div class="card" style="border-top:3px solid #f59e0b;">
+                    <div class="card-title" style="color:#fbbf24;">🟡 重音规律</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">message vs massage<br>重音 = 字重 (font-weight)</p>
+                </div>
+            </div>
+            <div class="quiz-link-box">
+                <p style="font-size:1.1rem;margin-bottom:0.8rem;color:var(--text-muted);">📝 准备好测验了吗？</p>
+                <a href="Lesson1_Quiz.html" style="font-size:1.5rem;">🚀 开始第一课测验 →</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="controls">
+    <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)" disabled>◀ Prev</button>
+    <div class="progress-dots" id="dotsContainer"></div>
+    <span class="slide-counter" id="slideCounter">1 / 7</span>
+    <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">Next ▶</button>
+</div>
+<div class="hint">⌨️ ← → Arrow Keys to Navigate</div>
+
+<script>
+(function(){
+    const c=document.getElementById('particles');
+    const cols=['#00f0ff','#bd00ff','#ec4899','#06b6d4','#10b981'];
+    for(let i=0;i<25;i++){const p=document.createElement('div');p.className='particle';
+    const s=Math.random()*4+2;p.style.width=s+'px';p.style.height=s+'px';
+    p.style.left=Math.random()*100+'%';p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.animationDuration=(Math.random()*15+10)+'s';p.style.animationDelay=(Math.random()*10)+'s';c.appendChild(p);}
+})();
+let cur=0;const slides=document.querySelectorAll('.slide');const total=slides.length;
+const dc=document.getElementById('dotsContainer');const pB=document.getElementById('prevBtn');
+const nB=document.getElementById('nextBtn');const sc=document.getElementById('slideCounter');
+document.getElementById('totalSlides').textContent=total;
+for(let i=0;i<total;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dc.appendChild(d);}
+const dots=document.querySelectorAll('.dot');
+function upd(){slides.forEach((s,i)=>s.classList.toggle('active',i===cur));dots.forEach((d,i)=>d.classList.toggle('active',i===cur));pB.disabled=cur===0;nB.disabled=cur===total-1;sc.textContent=(cur+1)+' / '+total;}
+function changeSlide(d){cur=Math.max(0,Math.min(total-1,cur+d));upd();}
+function goTo(i){cur=i;upd();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();changeSlide(1);}else if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(-1);}});
+</script>
+</body>
+</html>
