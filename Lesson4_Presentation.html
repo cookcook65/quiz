@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4: Verb Power-Ups — 动词超能力</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+        :root {
+            --bg-color:#050811;--surface-bg:rgba(17,24,39,0.75);
+            --primary:#3b82f6;--primary-glow:rgba(59,130,246,0.4);
+            --secondary:#8b5cf6;--text-main:#f1f5f9;--text-muted:#94a3b8;
+            --border-color:rgba(255,255,255,0.08);--success:#10b981;
+            --warning:#f59e0b;--pink:#ec4899;--cyan:#06b6d4;--orange:#f97316;
+            --red:#ef4444;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{
+            font-family:'Inter',sans-serif;background-color:var(--bg-color);
+            color:var(--text-main);overflow:hidden;height:100vh;
+            display:flex;align-items:center;justify-content:center;
+            background-image:
+                radial-gradient(circle at 15% 25%,rgba(59,130,246,0.08) 0%,transparent 50%),
+                radial-gradient(circle at 85% 75%,rgba(139,92,246,0.08) 0%,transparent 50%),
+                radial-gradient(circle at 50% 50%,rgba(236,72,153,0.04) 0%,transparent 40%);
+        }
+        .particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+        .particle{position:absolute;border-radius:50%;opacity:.25;animation:fp linear infinite;}
+        @keyframes fp{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:.25;}90%{opacity:.25;}100%{transform:translateY(-10vh) scale(1);opacity:0;}}
+        .presentation{width:100%;height:100%;position:relative;z-index:1;}
+        .slide{
+            position:absolute;top:0;left:0;width:100%;height:100%;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            opacity:0;visibility:hidden;
+            transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);
+            transform:scale(.92) translateY(20px);padding:3rem;
+        }
+        .slide.active{opacity:1;visibility:visible;transform:scale(1) translateY(0);}
+        .sc{
+            width:100%;max-width:1200px;background:var(--surface-bg);
+            backdrop-filter:blur(24px);border:1px solid var(--border-color);
+            border-radius:28px;padding:3rem 3.5rem;
+            box-shadow:0 12px 48px rgba(0,0,0,.6);
+            max-height:85vh;overflow-y:auto;
+        }
+        .sc::-webkit-scrollbar{width:4px;}
+        .sc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px;}
+        .tag{
+            display:inline-block;padding:.4rem 1rem;
+            background:rgba(59,130,246,.15);color:#60a5fa;
+            border-radius:20px;font-size:.85rem;font-weight:600;
+            letter-spacing:2px;margin-bottom:1.5rem;
+            border:1px solid rgba(59,130,246,.3);text-transform:uppercase;
+        }
+        .title{
+            font-family:'Montserrat',sans-serif;font-size:2.6rem;font-weight:800;
+            margin-bottom:1rem;background:linear-gradient(135deg,#fff,#94a3b8);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;
+        }
+        .sub{font-size:1.15rem;color:var(--text-muted);margin-bottom:2rem;}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+        .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;}
+        .grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;}
+        .card{
+            background:rgba(0,0,0,.3);border:1px solid var(--border-color);
+            border-radius:18px;padding:1.5rem;transition:transform .3s,box-shadow .3s;
+        }
+        .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+        .card-t{font-family:'Montserrat',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+        .metaphor{
+            background:rgba(139,92,246,.1);border-left:5px solid var(--secondary);
+            padding:1.5rem;border-radius:0 14px 14px 0;font-size:1.05rem;line-height:1.7;
+        }
+        .tip{
+            background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);
+            border-radius:12px;padding:1rem 1.2rem;font-size:.9rem;color:#6ee7b7;margin-top:1rem;
+        }
+        .badge{display:inline-block;padding:.2rem .6rem;border-radius:8px;font-size:.72rem;font-weight:600;}
+        .divider{height:1px;background:var(--border-color);margin:1.2rem 0;}
+        .ex{font-size:.95rem;color:var(--text-muted);padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.05);}
+        .ex:last-child{border-bottom:none;}
+        .ex em{color:#fff;font-style:normal;font-weight:600;}
+        .ex .hl{font-weight:700;font-style:normal;}
+        .ex .cn{color:rgba(255,255,255,.4);font-size:.85rem;margin-left:.3rem;}
+
+        /* Permission Level Cards */
+        .perm-card{
+            border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;
+        }
+        .perm-card::before{
+            content:'';position:absolute;top:0;right:0;width:60px;height:60px;
+            border-radius:0 0 0 40px;opacity:.15;
+        }
+        .perm-level{
+            font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:700;
+            letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem;
+        }
+        .perm-word{font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:.3rem;}
+        .perm-meaning{font-size:.85rem;margin-bottom:.8rem;}
+
+        /* Scenario Cards */
+        .scenario{
+            background:rgba(0,0,0,.25);border:1px solid var(--border-color);
+            border-radius:14px;padding:1.2rem;margin-bottom:1rem;
+        }
+        .scenario-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;}
+        .scenario-icon{font-size:1.3rem;}
+        .scenario-title{font-weight:600;font-size:1rem;}
+        .scenario-tag{font-size:.7rem;padding:.15rem .5rem;border-radius:6px;}
+        .dialogue{font-size:.9rem;line-height:1.7;color:var(--text-muted);}
+        .dialogue .speaker{color:#60a5fa;font-weight:600;}
+        .dialogue .speaker-b{color:#f472b6;font-weight:600;}
+        .dialogue strong{color:#fff;}
+
+        /* Passive Voice */
+        .transform-row{
+            display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;
+            border-radius:12px;margin-bottom:.6rem;background:rgba(255,255,255,.03);
+            border:1px solid var(--border-color);flex-wrap:wrap;
+        }
+        .tf-label{font-size:.75rem;font-weight:600;min-width:50px;}
+        .tf-sentence{flex:1;font-size:.95rem;min-width:200px;}
+        .tf-arrow{color:var(--primary);font-size:1.2rem;}
+
+        /* Workshop */
+        .ws-item{
+            display:flex;align-items:center;gap:1rem;
+            background:rgba(255,255,255,.03);padding:1rem 1.5rem;border-radius:14px;
+            margin-bottom:.8rem;border:1px solid var(--border-color);font-size:1rem;flex-wrap:wrap;
+        }
+        .ws-num{color:var(--primary);font-weight:700;font-size:1.1rem;min-width:30px;}
+        .ws-q{flex:1;min-width:200px;}
+        .btn-r{
+            background:var(--primary);color:#fff;border:none;padding:.45rem 1rem;
+            border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;
+            transition:all .25s;white-space:nowrap;
+        }
+        .btn-r:hover{background:#2563eb;transform:scale(1.05);}
+        .ans{
+            font-weight:700;color:var(--success);font-size:1rem;opacity:0;
+            transition:opacity .4s,transform .4s;transform:translateX(-10px);min-width:140px;
+        }
+        .show .ans{opacity:1;transform:translateX(0);}
+        .show .btn-r{display:none;}
+
+        .quiz-link{
+            background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.15));
+            border:1px solid rgba(139,92,246,.3);border-radius:16px;padding:2rem;
+            text-align:center;margin-top:1.5rem;
+        }
+        .quiz-link a{color:#c4b5fd;font-size:1.2rem;font-weight:600;text-decoration:none;}
+        .quiz-link a:hover{color:#e9d5ff;}
+
+        /* Navigation */
+        .controls{
+            position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);
+            display:flex;gap:1rem;z-index:100;background:rgba(0,0,0,.6);
+            padding:.6rem 1.2rem;border-radius:30px;backdrop-filter:blur(12px);
+            border:1px solid var(--border-color);align-items:center;
+        }
+        .btn-nav{
+            background:transparent;color:#fff;border:none;font-size:1rem;
+            cursor:pointer;padding:.4rem .8rem;border-radius:8px;transition:background .2s;
+        }
+        .btn-nav:hover{background:rgba(255,255,255,.1);}
+        .btn-nav:disabled{opacity:.3;cursor:not-allowed;}
+        .dots{display:flex;align-items:center;gap:.3rem;margin:0 .5rem;}
+        .dot{
+            width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);
+            transition:all .3s;cursor:pointer;
+        }
+        .dot.active{background:var(--primary);box-shadow:0 0 8px var(--primary-glow);transform:scale(1.3);}
+        .slide-c{font-size:.8rem;color:var(--text-muted);min-width:50px;text-align:center;}
+        .hint{position:fixed;bottom:1.5rem;right:1.5rem;color:rgba(255,255,255,.2);font-size:.75rem;}
+    </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="presentation" id="pres">
+
+<!-- ========== SLIDE 1: COVER ========== -->
+<div class="slide active"><div class="sc" style="text-align:center;">
+    <span class="tag">Module 4</span>
+    <h1 class="title">Verb Power-Ups<br>动词超能力</h1>
+    <p class="sub">情态动词 + 被动语态 — 解锁英语交流中最实用的"权限系统"</p>
+    <div class="metaphor" style="text-align:left;">
+        <p>🔐 <strong>本课心法：</strong>情态动词就像 App 里的 <strong>Permission System（权限系统）</strong>。</p><br>
+        <p>• <strong>can / could</strong> = User Permission（用户有能力/被允许）</p>
+        <p>• <strong>must / have to</strong> = Admin Required（系统强制要求）</p>
+        <p>• <strong>should</strong> = Recommended（推荐但不强制）</p>
+        <p>• <strong>may / might</strong> = Optional（可选，可能性）</p>
+        <p>• <strong>被动语态</strong> = Auto-Process（系统自动执行，不关心谁操作的）</p>
+    </div>
+    <div style="margin-top:2rem;color:var(--text-muted);font-size:.9rem;">⌨️ 按 ← → 翻页 | 共 <span id="totalSlides"></span> 页</div>
+</div></div>
+
+<!-- ========== SLIDE 2: CAN / COULD ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3);">Modal 1</span>
+    <h2 class="title" style="font-size:2.3rem;background:linear-gradient(135deg,#34d399,#10b981);-webkit-background-clip:text;">Can / Could 能力与许可</h2>
+    <p class="sub">权限等级：<span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7;">🟢 User Level — 用户有能力</span></p>
+    <div class="grid-2">
+        <div class="card" style="border-top:3px solid var(--success);">
+            <div class="card-t" style="color:#34d399;">Can — 现在的能力/许可</div>
+            <div class="ex"><em>I <span class="hl" style="color:#34d399;">can</span> speak English.</em> <span class="cn">我会说英语。</span></div>
+            <div class="ex"><em><span class="hl" style="color:#34d399;">Can</span> I use this meeting room?</em> <span class="cn">我可以用这个会议室吗？</span></div>
+            <div class="ex"><em>She <span class="hl" style="color:#34d399;">can</span> design amazing interfaces.</em> <span class="cn">她能设计出很棒的界面。</span></div>
+            <div class="divider"></div>
+            <p style="font-size:.85rem;color:var(--text-muted);">✅ 表能力 | ✅ 表许可 | ✅ 表请求（非正式）</p>
+        </div>
+        <div class="card" style="border-top:3px solid #06b6d4;">
+            <div class="card-t" style="color:#22d3ee;">Could — 过去的能力 / 更礼貌</div>
+            <div class="ex"><em>I <span class="hl" style="color:#22d3ee;">could</span> swim when I was five.</em> <span class="cn">我五岁时就会游泳了。</span></div>
+            <div class="ex"><em><span class="hl" style="color:#22d3ee;">Could</span> you help me with this file?</em> <span class="cn">您能帮我处理一下这个文件吗？（比can更礼貌）</span></div>
+            <div class="ex"><em>It <span class="hl" style="color:#22d3ee;">could</span> rain tomorrow.</em> <span class="cn">明天可能会下雨。（不太确定）</span></div>
+            <div class="divider"></div>
+            <p style="font-size:.85rem;color:var(--text-muted);">✅ 过去能力 | ✅ 礼貌请求 | ✅ 不确定的可能</p>
+        </div>
+    </div>
+    <div class="tip">
+        💡 <strong>职场沟通要点：</strong>跟外国同事说话时，用 <strong>Could you...?</strong> 比 Can you...? 更礼貌专业。<br>
+        例如：<em>Could you share the design file with me?</em>（能把设计文件分享给我吗？）
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 3: MUST / HAVE TO ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(239,68,68,.15);color:#f87171;border-color:rgba(239,68,68,.3);">Modal 2</span>
+    <h2 class="title" style="font-size:2.3rem;background:linear-gradient(135deg,#f87171,#ef4444);-webkit-background-clip:text;">Must / Have to 必须与义务</h2>
+    <p class="sub">权限等级：<span class="badge" style="background:rgba(239,68,68,.2);color:#fca5a5;">🔴 Admin Required — 系统强制</span></p>
+    <div class="grid-2">
+        <div class="card" style="border-top:3px solid var(--red);">
+            <div class="card-t" style="color:#f87171;">Must — 主观上"必须"</div>
+            <div class="ex"><em>You <span class="hl" style="color:#f87171;">must</span> submit the report by Friday.</em> <span class="cn">你必须在周五前提交报告。</span></div>
+            <div class="ex"><em>We <span class="hl" style="color:#f87171;">must</span> follow the design system.</em> <span class="cn">我们必须遵循设计规范。</span></div>
+            <div class="ex"><em>You <span class="hl" style="color:#f87171;">must not</span> share the password.</em> <span class="cn">你绝对不能分享密码。（禁止！）</span></div>
+            <div class="divider"></div>
+            <p style="font-size:.85rem;color:var(--text-muted);">⚡ 语气强烈 | 说话人的命令/规定 | must not = 禁止</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--orange);">
+            <div class="card-t" style="color:#fb923c;">Have to — 客观上"不得不"</div>
+            <div class="ex"><em>I <span class="hl" style="color:#fb923c;">have to</span> work overtime today.</em> <span class="cn">我今天不得不加班。（客观情况）</span></div>
+            <div class="ex"><em>She <span class="hl" style="color:#fb923c;">has to</span> attend the client meeting.</em> <span class="cn">她不得不参加客户会议。</span></div>
+            <div class="ex"><em>You <span class="hl" style="color:#fb923c;">don't have to</span> come tomorrow.</em> <span class="cn">你明天不用来。（不是必须的）</span></div>
+            <div class="divider"></div>
+            <p style="font-size:.85rem;color:var(--text-muted);">📋 客观规则/外在要求 | don't have to = 不必（非禁止）</p>
+        </div>
+    </div>
+    <div class="tip" style="background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.2);color:#fca5a5;">
+        ⚠️ <strong>易混区分：</strong><br>
+        <strong>must not</strong> = 禁止！（Error: Access Denied 🚫）<br>
+        <strong>don't have to</strong> = 不必，可以不做（Optional: Skip allowed ⏭️）
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 4: SHOULD ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(59,130,246,.15);color:#60a5fa;border-color:rgba(59,130,246,.3);">Modal 3</span>
+    <h2 class="title" style="font-size:2.3rem;background:linear-gradient(135deg,#60a5fa,#3b82f6);-webkit-background-clip:text;">Should / Ought to 建议</h2>
+    <p class="sub">权限等级：<span class="badge" style="background:rgba(59,130,246,.2);color:#93c5fd;">🔵 Recommended — 推荐但不强制</span></p>
+    <div class="grid-2">
+        <div>
+            <div class="card" style="border-top:3px solid var(--primary);margin-bottom:1.5rem;">
+                <div class="card-t" style="color:#60a5fa;">Should — 应该（建议/意见）</div>
+                <div class="ex"><em>You <span class="hl" style="color:#60a5fa;">should</span> use dark mode for this UI.</em> <span class="cn">你应该用深色模式做这个界面。</span></div>
+                <div class="ex"><em>We <span class="hl" style="color:#60a5fa;">should</span> discuss this with the PM.</em> <span class="cn">我们应该和产品经理讨论一下。</span></div>
+                <div class="ex"><em>You <span class="hl" style="color:#60a5fa;">shouldn't</span> skip the user testing.</em> <span class="cn">你不应该跳过用户测试。</span></div>
+            </div>
+            <div class="card">
+                <div class="card-t" style="color:#a78bfa;">Ought to — 应该（更正式）</div>
+                <div class="ex"><em>We <span class="hl" style="color:#a78bfa;">ought to</span> improve accessibility.</em> <span class="cn">我们应该改善无障碍设计。</span></div>
+                <p style="font-size:.85rem;color:var(--text-muted);margin-top:.5rem;">💡 ought to 和 should 意思几乎相同，但日常交流中 should 用得更多。</p>
+            </div>
+        </div>
+        <div class="card" style="height:fit-content;">
+            <div class="card-t">🗣️ 实际交流中的常用搭配</div>
+            <div class="scenario" style="margin-top:.5rem;">
+                <div class="scenario-header"><span class="scenario-icon">💼</span><span class="scenario-title">工作建议</span></div>
+                <div class="dialogue">
+                    <p><span class="speaker">You:</span> I think we <strong>should</strong> simplify this flow.</p>
+                    <p><span class="speaker-b">PM:</span> Good point. We <strong>should</strong> also add an onboarding guide.</p>
+                </div>
+            </div>
+            <div class="scenario">
+                <div class="scenario-header"><span class="scenario-icon">✈️</span><span class="scenario-title">旅行建议</span></div>
+                <div class="dialogue">
+                    <p><span class="speaker">Friend:</span> You <strong>should</strong> try the local food!</p>
+                    <p><span class="speaker-b">You:</span> We <strong>should</strong> visit the museum too.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 5: MAY / MIGHT ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(245,158,11,.15);color:#fbbf24;border-color:rgba(245,158,11,.3);">Modal 4</span>
+    <h2 class="title" style="font-size:2.3rem;background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;">May / Might 可能与许可</h2>
+    <p class="sub">权限等级：<span class="badge" style="background:rgba(245,158,11,.2);color:#fcd34d;">🟡 Optional — 可能性 / 正式许可</span></p>
+    <div class="grid-2">
+        <div class="card" style="border-top:3px solid var(--warning);">
+            <div class="card-t" style="color:#fbbf24;">May — 较大可能 / 正式许可</div>
+            <div class="ex"><em>It <span class="hl" style="color:#fbbf24;">may</span> take two weeks to finish.</em> <span class="cn">这可能需要两周才能完成。</span></div>
+            <div class="ex"><em><span class="hl" style="color:#fbbf24;">May</span> I sit here?</em> <span class="cn">我可以坐这里吗？（非常正式礼貌）</span></div>
+            <div class="ex"><em>The client <span class="hl" style="color:#fbbf24;">may</span> change the requirements.</em> <span class="cn">客户可能会改需求。</span></div>
+        </div>
+        <div class="card" style="border-top:3px solid #a78bfa;">
+            <div class="card-t" style="color:#a78bfa;">Might — 较小可能</div>
+            <div class="ex"><em>I <span class="hl" style="color:#a78bfa;">might</span> be late for the meeting.</em> <span class="cn">我开会可能会迟到。（不太确定）</span></div>
+            <div class="ex"><em>This design <span class="hl" style="color:#a78bfa;">might</span> confuse users.</em> <span class="cn">这个设计可能会让用户困惑。</span></div>
+            <div class="ex"><em>We <span class="hl" style="color:#a78bfa;">might</span> need to redesign this page.</em> <span class="cn">我们可能需要重新设计这个页面。</span></div>
+        </div>
+    </div>
+    <div class="tip" style="background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:#fcd34d;">
+        📊 <strong>可能性排行榜：</strong><br>
+        <strong>will</strong> (100%) → <strong>must</strong> (95%推断) → <strong>should</strong> (80%) → <strong>may</strong> (50%) → <strong>might/could</strong> (30%) → <strong>can't</strong> (0%不可能)
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 6: MODAL COMPARISON ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag">Summary</span>
+    <h2 class="title" style="font-size:2.3rem;">Permission Dashboard 权限一览</h2>
+    <p class="sub">一张图搞懂所有情态动词的"权限等级"</p>
+    <div class="grid-4">
+        <div class="perm-card" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);">
+            <div class="perm-level" style="color:#6ee7b7;">🟢 ability</div>
+            <div class="perm-word" style="color:#34d399;">can</div>
+            <div class="perm-meaning" style="color:#a7f3d0;">能、会、可以</div>
+            <div class="ex" style="font-size:.8rem;border:none;"><em>I can do it.</em></div>
+        </div>
+        <div class="perm-card" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);">
+            <div class="perm-level" style="color:#fca5a5;">🔴 obligation</div>
+            <div class="perm-word" style="color:#f87171;">must</div>
+            <div class="perm-meaning" style="color:#fecaca;">必须、一定</div>
+            <div class="ex" style="font-size:.8rem;border:none;"><em>You must go.</em></div>
+        </div>
+        <div class="perm-card" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);">
+            <div class="perm-level" style="color:#93c5fd;">🔵 advice</div>
+            <div class="perm-word" style="color:#60a5fa;">should</div>
+            <div class="perm-meaning" style="color:#bfdbfe;">应该、建议</div>
+            <div class="ex" style="font-size:.8rem;border:none;"><em>You should try.</em></div>
+        </div>
+        <div class="perm-card" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);">
+            <div class="perm-level" style="color:#fcd34d;">🟡 possibility</div>
+            <div class="perm-word" style="color:#fbbf24;">may</div>
+            <div class="perm-meaning" style="color:#fef3c7;">可能、也许</div>
+            <div class="ex" style="font-size:.8rem;border:none;"><em>It may work.</em></div>
+        </div>
+    </div>
+    <div class="divider"></div>
+    <h3 style="font-family:'Montserrat',sans-serif;font-size:1.1rem;margin-bottom:1rem;color:#f472b6;">🗣️ 礼貌程度排行（从随意到最正式）</h3>
+    <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:1rem;background:rgba(0,0,0,.3);border-radius:14px;">
+        <span class="badge" style="background:rgba(16,185,129,.15);color:#6ee7b7;font-size:.9rem;padding:.4rem .8rem;">Can you...?</span>
+        <span style="color:var(--text-muted);">→</span>
+        <span class="badge" style="background:rgba(6,182,212,.15);color:#67e8f9;font-size:.9rem;padding:.4rem .8rem;">Could you...?</span>
+        <span style="color:var(--text-muted);">→</span>
+        <span class="badge" style="background:rgba(59,130,246,.15);color:#93c5fd;font-size:.9rem;padding:.4rem .8rem;">Would you...?</span>
+        <span style="color:var(--text-muted);">→</span>
+        <span class="badge" style="background:rgba(245,158,11,.15);color:#fcd34d;font-size:.9rem;padding:.4rem .8rem;">May I...?</span>
+        <span style="color:var(--text-muted);">→</span>
+        <span class="badge" style="background:rgba(236,72,153,.15);color:#f9a8d4;font-size:.9rem;padding:.4rem .8rem;">Would you mind...?</span>
+    </div>
+    <div class="tip">
+        🎯 <strong>工作中万能公式：</strong> <em>Could you please + 动词原形 ...?</em><br>
+        例：Could you please review my design? / Could you please send me the file?
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 7: PASSIVE VOICE INTRO ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(236,72,153,.15);color:#f472b6;border-color:rgba(236,72,153,.3);">Passive Voice</span>
+    <h2 class="title" style="font-size:2.3rem;background:linear-gradient(135deg,#f472b6,#ec4899);-webkit-background-clip:text;">Passive Voice 被动语态</h2>
+    <p class="sub">当"谁做的"不重要，重要的是"什么被做了" — 就像 Auto-Layout 自动执行</p>
+    <div class="grid-2">
+        <div>
+            <div class="metaphor" style="background:rgba(236,72,153,.08);border-color:var(--pink);margin-bottom:1.5rem;">
+                <p>🔄 <strong>核心公式：</strong></p>
+                <p style="font-family:'Montserrat',sans-serif;font-size:1.3rem;text-align:center;margin:.8rem 0;color:#f9a8d4;">
+                    主语 + <strong style="color:#f472b6;">be</strong> + <strong style="color:#f472b6;">done</strong> (过去分词)
+                </p>
+                <p style="font-size:.9rem;color:var(--text-muted);">be 动词随时态变化：is/am/are (现在) | was/were (过去) | will be (将来)</p>
+            </div>
+            <div class="transform-row">
+                <span class="tf-label" style="color:#60a5fa;">主动</span>
+                <span class="tf-sentence"><em>Apple <strong>designed</strong> this interface.</em></span>
+            </div>
+            <div style="text-align:center;padding:.3rem;"><span class="tf-arrow">⬇️ 变被动</span></div>
+            <div class="transform-row" style="border-color:rgba(236,72,153,.3);">
+                <span class="tf-label" style="color:#f472b6;">被动</span>
+                <span class="tf-sentence"><em>This interface <strong style="color:#f472b6;">was designed</strong> by Apple.</em></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-t" style="color:#f472b6;">什么时候用被动语态？</div>
+            <div class="scenario" style="background:rgba(236,72,153,.05);">
+                <div class="scenario-header"><span class="scenario-icon">1️⃣</span><span class="scenario-title">不知道/不关心谁做的</span></div>
+                <div class="ex"><em>The file <strong style="color:#f472b6;">was deleted</strong>.</em> <span class="cn">文件被删了。（不知道谁删的）</span></div>
+            </div>
+            <div class="scenario" style="background:rgba(236,72,153,.05);">
+                <div class="scenario-header"><span class="scenario-icon">2️⃣</span><span class="scenario-title">强调承受者</span></div>
+                <div class="ex"><em>The new feature <strong style="color:#f472b6;">is being tested</strong>.</em> <span class="cn">新功能正在被测试。（重点是功能）</span></div>
+            </div>
+            <div class="scenario" style="background:rgba(236,72,153,.05);">
+                <div class="scenario-header"><span class="scenario-icon">3️⃣</span><span class="scenario-title">正式/客观表达</span></div>
+                <div class="ex"><em>Your request <strong style="color:#f472b6;">has been received</strong>.</em> <span class="cn">您的请求已收到。（正式通知）</span></div>
+            </div>
+        </div>
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 8: PASSIVE IN EACH TENSE ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(236,72,153,.15);color:#f472b6;border-color:rgba(236,72,153,.3);">Passive × Tenses</span>
+    <h2 class="title" style="font-size:2.2rem;background:linear-gradient(135deg,#f472b6,#ec4899);-webkit-background-clip:text;">Passive + Tenses 各时态的被动</h2>
+    <p class="sub">被动语态在不同时态中的变化 — be 动词跟着时态走</p>
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-t" style="color:#60a5fa;">常用被动时态</div>
+            <div class="ex"><span class="badge" style="background:rgba(59,130,246,.15);color:#93c5fd;margin-right:.5rem;">一般现在</span> <em>The app <strong style="color:#3b82f6;">is updated</strong> weekly.</em></div>
+            <div class="ex"><span class="badge" style="background:rgba(245,158,11,.15);color:#fcd34d;margin-right:.5rem;">一般过去</span> <em>The bug <strong style="color:#f59e0b;">was fixed</strong> yesterday.</em></div>
+            <div class="ex"><span class="badge" style="background:rgba(16,185,129,.15);color:#6ee7b7;margin-right:.5rem;">一般将来</span> <em>The feature <strong style="color:#10b981;">will be launched</strong> next month.</em></div>
+            <div class="ex"><span class="badge" style="background:rgba(6,182,212,.15);color:#67e8f9;margin-right:.5rem;">现在进行</span> <em>The UI <strong style="color:#06b6d4;">is being redesigned</strong>.</em></div>
+            <div class="ex"><span class="badge" style="background:rgba(236,72,153,.15);color:#f9a8d4;margin-right:.5rem;">现在完成</span> <em>The report <strong style="color:#ec4899;">has been submitted</strong>.</em></div>
+        </div>
+        <div class="card">
+            <div class="card-t">💼 工作中超高频被动句</div>
+            <div class="ex">✉️ <em>Your email <strong>has been sent</strong>.</em> <span class="cn">邮件已发送。</span></div>
+            <div class="ex">📋 <em>The task <strong>is assigned</strong> to you.</em> <span class="cn">任务已分配给你。</span></div>
+            <div class="ex">🔄 <em>The meeting <strong>was rescheduled</strong>.</em> <span class="cn">会议改期了。</span></div>
+            <div class="ex">🚀 <em>The product <strong>will be released</strong> in Q3.</em> <span class="cn">产品将在Q3发布。</span></div>
+            <div class="ex">⚙️ <em>The system <strong>is being maintained</strong>.</em> <span class="cn">系统正在维护中。</span></div>
+            <div class="ex">✅ <em>Your design <strong>has been approved</strong>.</em> <span class="cn">你的设计已被批准。</span></div>
+        </div>
+    </div>
+    <div class="tip" style="background:rgba(236,72,153,.08);border-color:rgba(236,72,153,.2);color:#fbcfe8;">
+        🎨 <strong>设计师联想：</strong> 被动语态 = <strong>系统通知(System Notification)</strong>的语言！<br>
+        "Your file has been saved" / "Changes are being applied" — 这些 Toast 提示都是被动语态！
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 9: REAL-WORLD SCENARIOS ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(139,92,246,.15);color:#a78bfa;border-color:rgba(139,92,246,.3);">Real World</span>
+    <h2 class="title" style="font-size:2.2rem;background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;">Real Scenarios 实战对话</h2>
+    <p class="sub">把今天学的情态动词 + 被动语态用到真实场景中</p>
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-t">💼 Scene 1: 设计评审会议</div>
+            <div class="dialogue" style="padding:.5rem;">
+                <p><span class="speaker">PM:</span> The homepage <strong>should be</strong> redesigned. What do you think?</p>
+                <p><span class="speaker-b">You:</span> I agree. <strong>Could</strong> we also improve the navigation?</p>
+                <p><span class="speaker">PM:</span> Sure, but the deadline <strong>must</strong> be met.</p>
+                <p><span class="speaker-b">You:</span> No problem. The new version <strong>can be</strong> ready by next Friday.</p>
+                <p><span class="speaker">PM:</span> The old design <strong>might</strong> still work for mobile though.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-t">✈️ Scene 2: 机场 & 酒店</div>
+            <div class="dialogue" style="padding:.5rem;">
+                <p><span class="speaker">Staff:</span> <strong>May</strong> I see your passport?</p>
+                <p><span class="speaker-b">You:</span> Sure. <strong>Could</strong> you tell me where Gate 15 is?</p>
+                <p><span class="speaker">Staff:</span> Your boarding pass <strong>has been</strong> updated. Gate 15 is that way.</p>
+                <p style="margin-top:.8rem;border-top:1px dashed rgba(255,255,255,.1);padding-top:.8rem;">
+                <span class="speaker">Hotel:</span> Your room <strong>has been</strong> prepared.</p>
+                <p><span class="speaker-b">You:</span> Thank you. <strong>Can</strong> I get an extra towel?</p>
+                <p><span class="speaker">Hotel:</span> Of course. It <strong>will be</strong> sent to your room.</p>
+            </div>
+        </div>
+    </div>
+</div></div>
+
+<!-- ========== SLIDE 10: INTERACTIVE PRACTICE ========== -->
+<div class="slide"><div class="sc">
+    <span class="tag" style="background:rgba(16,185,129,.15);color:#34d399;border-color:rgba(16,185,129,.3);">Workshop</span>
+    <h2 class="title" style="font-size:2.2rem;">Modal Master 情态动词达人</h2>
+    <p class="sub">选择正确的情态动词或改为被动语态！点击揭晓答案</p>
+    <div class="ws-item" id="w1"><span class="ws-num">01</span><div class="ws-q">You ___ wear a seatbelt in a car. (法律要求)</div><button class="btn-r" onclick="reveal('w1')">Reveal</button><div class="ans" style="color:#f87171;">must — 法律强制要求</div></div>
+    <div class="ws-item" id="w2"><span class="ws-num">02</span><div class="ws-q">___ you please send me the PDF? (礼貌请求)</div><button class="btn-r" onclick="reveal('w2')">Reveal</button><div class="ans" style="color:#22d3ee;">Could — 礼貌请求用 could</div></div>
+    <div class="ws-item" id="w3"><span class="ws-num">03</span><div class="ws-q">You ___ eat more vegetables. (健康建议)</div><button class="btn-r" onclick="reveal('w3')">Reveal</button><div class="ans" style="color:#60a5fa;">should — 建议用 should</div></div>
+    <div class="ws-item" id="w4"><span class="ws-num">04</span><div class="ws-q">The meeting ___ (cancel) due to the storm. (变被动)</div><button class="btn-r" onclick="reveal('w4')">Reveal</button><div class="ans" style="color:#f472b6;">was cancelled — 一般过去时被动</div></div>
+    <div class="ws-item" id="w5"><span class="ws-num">05</span><div class="ws-q">It ___ rain this afternoon. (30%可能)</div><button class="btn-r" onclick="reveal('w5')">Reveal</button><div class="ans" style="color:#a78bfa;">might — 较低可能性</div></div>
+    <div class="ws-item" id="w6"><span class="ws-num">06</span><div class="ws-q">Your order ___ (deliver) tomorrow. (变被动)</div><button class="btn-r" onclick="reveal('w6')">Reveal</button><div class="ans" style="color:#34d399;">will be delivered — 将来被动</div></div>
+</div></div>
+
+<!-- ========== SLIDE 11: SUMMARY ========== -->
+<div class="slide"><div class="sc" style="text-align:center;">
+    <span class="tag" style="background:rgba(139,92,246,.15);color:#a78bfa;border-color:rgba(139,92,246,.3);">Summary</span>
+    <h2 class="title" style="font-size:2.3rem;">Lesson 4 Recap</h2>
+    <p class="sub">今天解锁了英语的"权限系统"和"自动化流程"</p>
+    <div class="grid-3" style="text-align:left;margin-bottom:1.5rem;">
+        <div class="card" style="border-top:3px solid var(--success);">
+            <div class="card-t" style="color:#34d399;">🔐 情态动词</div>
+            <p style="font-size:.85rem;color:var(--text-muted);">can/could · must/have to<br>should · may/might</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--pink);">
+            <div class="card-t" style="color:#f472b6;">🔄 被动语态</div>
+            <p style="font-size:.85rem;color:var(--text-muted);">be + done (过去分词)<br>适用于所有时态</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--primary);">
+            <div class="card-t" style="color:#60a5fa;">🗣️ 实战要点</div>
+            <p style="font-size:.85rem;color:var(--text-muted);">Could you please...? 万能请求<br>被动 = 系统通知的语言</p>
+        </div>
+    </div>
+    <div class="metaphor" style="text-align:left;">
+        <p>🎯 <strong>今日金句：</strong></p>
+        <p style="font-size:1.2rem;text-align:center;margin:.8rem 0;font-family:'Montserrat',sans-serif;">
+            <span style="color:#34d399;">能力(can)</span> +
+            <span style="color:#f87171;">规则(must)</span> +
+            <span style="color:#60a5fa;">建议(should)</span> +
+            <span style="color:#fbbf24;">可能(may)</span> +
+            <span style="color:#f472b6;">被动(be done)</span>
+            = <span style="color:#22d3ee;">流利交流</span> ✨
+        </p>
+    </div>
+    <div class="quiz-link">
+        <p style="font-size:1.1rem;margin-bottom:.8rem;color:var(--text-muted);">📝 准备好检验成果了吗？</p>
+        <a href="Lesson4_Quiz.html" style="font-size:1.5rem;">🚀 开始第四课测验 →</a>
+    </div>
+</div></div>
+
+</div>
+
+<!-- Navigation -->
+<div class="controls">
+    <button class="btn-nav" id="prevBtn" onclick="go(-1)" disabled>◀ Prev</button>
+    <div class="dots" id="dots"></div>
+    <span class="slide-c" id="sc">1 / 11</span>
+    <button class="btn-nav" id="nextBtn" onclick="go(1)">Next ▶</button>
+</div>
+<div class="hint">⌨️ ← → to Navigate</div>
+
+<script>
+(function(){const c=document.getElementById('particles');const cs=['#3b82f6','#8b5cf6','#ec4899','#06b6d4','#10b981'];for(let i=0;i<25;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*4+2;p.style.width=s+'px';p.style.height=s+'px';p.style.left=Math.random()*100+'%';p.style.background=cs[Math.floor(Math.random()*cs.length)];p.style.animationDuration=(Math.random()*15+10)+'s';p.style.animationDelay=(Math.random()*10)+'s';c.appendChild(p);}})();
+let cur=0;const slides=document.querySelectorAll('.slide');const tot=slides.length;
+const dc=document.getElementById('dots');const pB=document.getElementById('prevBtn');const nB=document.getElementById('nextBtn');const sc=document.getElementById('sc');
+document.getElementById('totalSlides').textContent=tot;
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>{cur=i;upd();};dc.appendChild(d);}
+const dots=document.querySelectorAll('.dot');
+function upd(){slides.forEach((s,i)=>s.classList.toggle('active',i===cur));dots.forEach((d,i)=>d.classList.toggle('active',i===cur));pB.disabled=cur===0;nB.disabled=cur===tot-1;sc.textContent=(cur+1)+' / '+tot;}
+function go(d){cur=Math.max(0,Math.min(tot-1,cur+d));upd();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+function reveal(id){document.getElementById(id).classList.add('show');}
+</script>
+</body>
+</html>
